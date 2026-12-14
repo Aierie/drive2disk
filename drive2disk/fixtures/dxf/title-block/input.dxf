@@ -1,0 +1,248 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1015
+  9
+$DWGCODEPAGE
+  3
+ANSI_1252
+  9
+$TITLE
+  1
+Riverside Library - Ground floor plan
+  9
+$AUTHOR
+  1
+Noor Haddad
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+ 70
+3
+  0
+LAYER
+  2
+0
+ 70
+0
+  0
+LAYER
+  2
+A-DOOR
+ 70
+0
+  0
+LAYER
+  2
+A-ANNO-TEXT
+ 70
+0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  8
+0
+  2
+TITLE-BLOCK-A1
+ 70
+2
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+ATTDEF
+  8
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 40
+2.5
+  1
+
+  3
+Drawing number
+  2
+DRAWING_NO
+ 70
+0
+  0
+ATTDEF
+  8
+0
+ 10
+0.0
+ 20
+5.0
+ 30
+0.0
+ 40
+2.5
+  1
+
+  3
+Revision
+  2
+REV
+ 70
+0
+  0
+ENDBLK
+  8
+0
+  0
+BLOCK
+  8
+0
+  2
+*Model_Space
+ 70
+0
+  0
+ENDBLK
+  8
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+INSERT
+  8
+0
+ 66
+1
+  2
+TITLE-BLOCK-A1
+ 10
+800.0
+ 20
+20.0
+ 30
+0.0
+  0
+ATTRIB
+  8
+0
+ 10
+800.0
+ 20
+20.0
+ 30
+0.0
+ 40
+2.5
+  1
+A-201
+  2
+DRAWING_NO
+ 70
+0
+  0
+ATTRIB
+  8
+0
+ 10
+800.0
+ 20
+25.0
+ 30
+0.0
+ 40
+2.5
+  1
+C
+  2
+REV
+ 70
+0
+  0
+SEQEND
+  8
+0
+  0
+TEXT
+  8
+A-ANNO-TEXT
+ 10
+120.0
+ 20
+340.0
+ 30
+0.0
+ 40
+3.5
+  1
+CHILDREN'S READING ROOM
+  0
+TEXT
+  8
+A-DOOR
+ 10
+98765.4321
+ 20
+12.0
+ 30
+0.0
+ 40
+2.5
+  1
+D-01 Fire door EI60, %%c 900
+  0
+MTEXT
+  8
+A-ANNO-TEXT
+ 10
+40.0
+ 20
+60.0
+ 30
+0.0
+ 40
+2.5
+  3
+{\fArial|b1|i0;GENERAL NOTES}\P1. All dimensions in mm.\P2. Floor finish to be confirmed by 
+  1
+client; slab level \H1.2x;+0.150\H1x; %%d check \U+00E9tage.
+  0
+DIMENSION
+  8
+A-ANNO-TEXT
+  1
+<> clear opening
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+ENDSEC
+  0
+EOF

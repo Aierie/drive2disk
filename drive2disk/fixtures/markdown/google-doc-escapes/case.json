@@ -1,0 +1,16 @@
+{
+ "origin": "gdrive-export",
+ "source": "a Google Doc of the synthetic vouchbench corpus (Kestrel Security Group LLC invoice 629412), exported as md by Drive files.export",
+ "markers": {
+  "unescaped": "REVISED INVOICE (revision 2) - supersedes the invoice dated 16 Nov 2026 - billing address corrected",
+  "text.table": "| Alarm monitoring and patrol | 5,560.69 |"
+ },
+ "absent": [
+  "\\)",
+  "\\-",
+  ":----",
+  "  \n"
+ ],
+ "method": "plain",
+ "notes": "Google escapes ) and - in md; the txt export of the same Doc has the line without backslashes. 149 of the 610 md exports of the corpus have escapes (162 \\-, 22 \\#, 9 \\))."
+}

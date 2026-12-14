@@ -1,0 +1,12 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Slides made by eval/native_fixtures.py slides_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "text": "SLIDE-TITLE-MARK",
+  "text.notes": "NOTES-MARK 12,345.67",
+  "text.table": "SLIDE-TABLE-MARK"
+ },
+ "method": "plain",
+ "notes": "Google's txt export of Slides keeps speaker notes; table cells are on separate lines.",
+ "twin": "input-2.txt"
+}

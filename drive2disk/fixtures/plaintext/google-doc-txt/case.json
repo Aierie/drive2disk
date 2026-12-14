@@ -1,0 +1,20 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Doc made by eval/native_fixtures.py doc_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "text": "BODY-MARK invoice INV-LAB-0001 total 5,560.69",
+  "text.header": "HEADER-MARK",
+  "text.footer": "FOOTER-MARK",
+  "text.table": "TABLE-MARK-CELL",
+  "text.footnote": "FOOTNOTE-MARK",
+  "text.alt": "IMAGE-ALT-MARK",
+  "encoding.utf8_bom": "HEADER-MARK Harrowgate"
+ },
+ "absent": [
+  "\r",
+  "﻿"
+ ],
+ "method": "plain",
+ "notes": "Google's txt export is UTF-8 with BOM and CRLF: the BOM goes and CRLF becomes LF (plaintext@2). It puts every table cell on its own line, so a row's cells are not on one line (TABLE-MARK-CELL / 8,123.45). No comment.",
+ "twin": "input-2.txt"
+}

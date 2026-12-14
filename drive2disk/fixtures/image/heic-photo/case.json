@@ -1,0 +1,17 @@
+{
+ "origin": "upload",
+ "source": "synthetic HEVC-coded HEIC (the iPhone photo format), made by make_input.py here from the same PNG as ../avif-photo",
+ "markers": {
+  "ocr.heic": "PHOTO-MARK 2207",
+  "ocr.heic_total": "4,321.00"
+ },
+ "same_line": [
+  [
+   "TOTAL DUE",
+   "4,321.00"
+  ]
+ ],
+ "method": "ocr",
+ "golden": "skip: OCR text depends on the Tesseract version",
+ "notes": "Needs libheif's HEVC decoder. The sync VM's tools tarball has it (libheif 1.12 with libde265 built in, Ubuntu 22.04); on Ubuntu 24.04 install libheif-plugin-libde265. Without it the handler returns no text with loss undecodable_image and this case fails, as it should."
+}

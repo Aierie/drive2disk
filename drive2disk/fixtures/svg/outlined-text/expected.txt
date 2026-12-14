@@ -1,0 +1,2 @@
+# svg@1
+Outlined label

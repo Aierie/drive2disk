@@ -1,0 +1,9 @@
+{
+ "origin": "upload",
+ "source": "synthetic SubRip written for this fixture: CRLF line ends, comma decimal times, a speaker written in the text, an ASS positioning tag",
+ "markers": {
+  "speakers.leading": "[0:02] INSPECTOR: Crack in slab S3, about 2 mm wide.",
+  "markup.ass": "[1:30] Photo reference IMG_4417."
+ },
+ "method": "plain"
+}

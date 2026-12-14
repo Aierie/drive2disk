@@ -1,0 +1,6 @@
+# docx@3+_ooxml@1
+STRICT-BODY-MARK invoice INV-777	6,100.00
+STRICT-CELL-MARK	12.50
+
+Footer:
+STRICT-FOOTER-MARK

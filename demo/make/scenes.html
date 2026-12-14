@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>demo scene</title>
+<style>
+  :root { --bg: #0b1020; --ink: #e5e7eb; --mut: #94a3b8; --acc: #60a5fa; --ok: #34d399; --warn: #fbbf24; --bad: #f87171; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, sans-serif; }
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 110px; }
+  .card h1 { font-size: 64px; line-height: 1.05; margin: 0 0 22px; letter-spacing: -1px; }
+  .card h2 { font-size: 34px; line-height: 1.25; margin: 0 0 26px; font-weight: 600; color: #cbd5e1; }
+  .card p, .card li { font-size: 26px; line-height: 1.45; color: #cbd5e1; margin: 0 0 10px; }
+  .card .small { font-size: 19px; color: var(--mut); }
+  .card .kicker { font-size: 20px; text-transform: uppercase; letter-spacing: 3px; color: var(--acc); margin-bottom: 18px; font-weight: 700; }
+  .fade > * { opacity: 0; transform: translateY(12px); animation: in .6s ease forwards; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  .moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 10px; }
+  .move { background: #111a33; border: 1px solid #1e2a4a; border-radius: 16px; padding: 26px 26px 22px; }
+  .move .n { font-size: 46px; font-weight: 800; color: var(--acc); line-height: 1; margin-bottom: 12px; }
+  .move .t { font-size: 27px; font-weight: 700; margin-bottom: 10px; }
+  .move .d { font-size: 20px; line-height: 1.4; color: #cbd5e1; }
+  table.num { border-collapse: collapse; font-size: 24px; margin: 8px 0 22px; }
+  table.num th, table.num td { padding: 10px 22px 10px 0; text-align: left; border-bottom: 1px solid #1e2a4a; }
+  table.num th { color: var(--mut); font-weight: 600; font-size: 19px; }
+  table.num td.win { color: var(--ok); font-weight: 700; }
+  .bar { height: 16px; border-radius: 8px; background: var(--acc); display: inline-block; vertical-align: middle; }
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 1fr 60px 1.25fr 60px 1fr; align-items: center; margin-top: 6px; }
+  .box { background: #111a33; border: 1px solid #23315a; border-radius: 14px; padding: 18px 20px; font-size: 20px; line-height: 1.4; }
+  .box b { display: block; font-size: 23px; margin-bottom: 6px; color: #fff; }
+  .arr { text-align: center; font-size: 34px; color: var(--acc); }
+  /* terminals */
+  .term-wrap { position: absolute; inset: 0 0 74px 0; display: grid; gap: 14px; padding: 18px; }
+  .term { background: #050814; border: 1px solid #1e2a4a; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+  .term .bar { height: auto; border-radius: 0; background: #111a33; color: #cbd5e1; font: 600 16px Inter, sans-serif; padding: 9px 14px; display: flex; justify-content: space-between; }
+  .term .bar .host { color: var(--mut); font-weight: 500; }
+  .term .scr { flex: 1; padding: 12px 14px; font: 15px/1.42 "DejaVu Sans Mono", monospace; white-space: pre-wrap; word-break: break-word; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .split .term .scr { font-size: 13.5px; }
+  .prompt { color: var(--ok); }
+  .cmd { color: #fff; }
+  .dur { display: inline-block; margin-left: 10px; font: 600 12px Inter, sans-serif; color: #0b1020; background: #64748b; border-radius: 9px; padding: 1px 8px; vertical-align: 2px; }
+  .dur.long { background: var(--warn); }
+  .hl { color: #0b1020; background: var(--warn); }
+  .err { color: var(--bad); }
+  .note { color: var(--warn); }
+  #cap { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; display: flex; align-items: center; justify-content: center;
+    background: rgba(17,24,39,.96); font: 600 24px/1.3 Inter, sans-serif; padding: 0 40px; text-align: center; transition: opacity .3s; }
+  #cap:empty { opacity: 0; }
+  .stamp { position: absolute; top: 14px; right: 22px; font: 500 14px Inter, sans-serif; color: var(--mut); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="cap"></div>
+<script>
+const S = window.SCENE;
+const root = document.getElementById("root");
+const cap = document.getElementById("cap");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+async function card() {
+  root.innerHTML = `<div class="card fade">${S.html}</div>`;
+  [...root.querySelectorAll(".fade > *")].forEach((e, i) => e.style.animationDelay = (0.25 + i * (S.stagger ?? 0.45)) + "s");
+  if (S.caption) cap.textContent = S.caption;
+  await sleep(S.seconds * 1000);
+}
+
+function hl(line, pats) {
+  let h = esc(line);
+  for (const p of pats || []) h = h.split(esc(p)).join(`<span class="hl">${esc(p)}</span>`);
+  if (/Not a directory|Permission denied|ACCESS ENDED|ended:/.test(line)) h = `<span class="note">${h}</span>`;
+  return h;
+}
+
+async function terminal() {
+  const panes = S.panes;
+  root.innerHTML = `<div class="term-wrap ${panes.length > 1 ? "split" : ""}" style="grid-template-columns: repeat(${panes.length}, 1fr)">` +
+    panes.map((p, i) => `<div class="term"><div class="bar"><span>${esc(p.title)}</span><span class="host">${esc(p.sub || "")}</span></div><div class="scr" id="scr${i}"></div></div>`).join("") + `</div>` +
+    (S.stamp ? `<div class="stamp">${esc(S.stamp)}</div>` : "");
+  const scr = panes.map((_, i) => document.getElementById("scr" + i));
+  const maxLines = panes.length > 1 ? 34 : 30;
+  const lines = panes.map(() => []);
+  const paint = (i) => { scr[i].innerHTML = "<div>" + lines[i].slice(-maxLines).join("\n") + "</div>"; };
+  // Events in their real order; each pane replays its own, captions are keyed to events.
+  const evs = S.events.slice().sort((a, b) => a.start - b.start);
+  const running = [];
+  for (const ev of evs) {
+    const i = panes.findIndex((p) => p.machine === ev.machine);
+    if (ev.caption) cap.textContent = ev.caption;
+    const real = ev.end - ev.start;
+    const prompt = `<span class="prompt">${esc(panes[i].prompt || "$")}</span> `;
+    lines[i].push(prompt); const at = lines[i].length - 1;
+    for (let k = 1; k <= ev.display.length; k += Math.max(1, Math.round(ev.display.length / 40))) {
+      lines[i][at] = prompt + `<span class="cmd">${esc(ev.display.slice(0, k))}</span>`; paint(i); await sleep(22);
+    }
+    const shownWait = Math.min(real, ev.maxWait ?? 2.5);
+    const badge = `<span class="dur ${real > shownWait + 0.5 ? "long" : ""}">${real < 1 ? (real * 1000).toFixed(0) + " ms" : real.toFixed(1) + " s"}${real > shownWait + 0.5 ? " real time, shown faster" : ""}</span>`;
+    lines[i][at] = prompt + `<span class="cmd">${esc(ev.display)}</span>` + badge; paint(i);
+    const p = (async () => {
+      await sleep(shownWait * 1000);
+      const out = (ev.out || "").split("\n").slice(0, ev.maxOut ?? 400);
+      for (const l of out) { lines[i].push(hl(l, S.highlight)); paint(i); await sleep(ev.lineMs ?? 18); }
+      if (ev.truncated) { lines[i].push(`<span class="note">${esc(ev.truncated)}</span>`); paint(i); }
+    })();
+    if (ev.background) running.push(p); else await p;
+    await sleep((ev.pause ?? 0.9) * 1000);
+  }
+  await Promise.all(running);
+  if (S.endCaption) cap.textContent = S.endCaption;
+  await sleep((S.hold ?? 3) * 1000);
+}
+
+(async () => {
+  await document.fonts.ready;
+  if (S.kind === "card") await card(); else await terminal();
+  window.DONE = true;
+})();
+</script>
+</body>
+</html>

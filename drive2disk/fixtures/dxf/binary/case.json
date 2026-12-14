@@ -1,0 +1,8 @@
+{
+ "origin": "upload",
+ "source": "the binary DXF sentinel followed by a few made-up bytes (not a whole drawing): enough to be claimed and refused",
+ "lost": {
+  "binary_dxf": "BINARY-NOTE"
+ },
+ "method": "none"
+}

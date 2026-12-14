@@ -1,0 +1,62 @@
+# docx@3+_ooxml@1
+UPLOAD-HEADING-MARK Supplier agreement
+Invoice INV-4812 total	5,560.69
+LINEBREAK-ONE
+LINEBREAK-TWO
+LINEBREAK-THREE
+Cooperation and rate α ≤ 5%  ok – done
+See UPLOAD-LINK-MARK and FIELD-LINK-MARK
+Title: FLDSIMPLE-MARK
+Clause: NESTED-FIELD-RESULT
+Amount due INSERTED-MARK 1,250.00 payable
+MOVEFROM-ANCHOR
+MOVETO-ANCHOR MOVED-MARK
+Ship to SMARTTAG-MARK via CUSTOMXML-MARK
+SDT-BLOCK-MARK
+Approver: SDT-RUN-MARK
+Remarks:
+Terms: Net 30
+Pronounced RUBYBASE-MARK
+Formula: x=2y
+LIST-ITEM-MARK first obligation
+Footnote anchor and endnote anchor
+COMMENTED-TEXT 3,300.00
+Picture: [image: UPLOAD-ALT-TITLE - UPLOAD-ALT-MARK scanned receipt]
+TEXTBOX-ANCHOR paragraph
+TEXTBOX-MARK remit to account 0042-7781
+TEXTBOX-SECOND-LINE
+VML-ANCHOR paragraph [image: VML-ALT-MARK]
+VML-TEXTBOX-MARK
+Chart below
+END-OF-SECTION-ONE
+Item	Qty	Amount
+SPAN-MARK consulting	1,000.00
+VMERGE-MARK hardware	Widget A	2,500.00
+	Widget B	3,000.00
+NESTED-OUTER-MARK second paragraph	Breakdown	100.00
+NESTED-INNER-MARK labour	42.00
+parts	58.00
+BOX-LINE-ONE
+BOX-LINE-TWO 7,000.00
+End of upload document.
+
+Tracked deletions:
+DELETED-MARK 9,999.99
+
+Header:
+UPLOAD-HEADER-MARK Harrowgate Tools Inc
+TITLEPG-HEADER-MARK
+
+Footer:
+UPLOAD-FOOTER-MARK Page 1 of 3
+
+Footnotes:
+UPLOAD-FOOTNOTE-MARK see schedule 2
+
+Endnotes:
+ENDNOTE-MARK 4,400.00 net of tax
+
+Comments:
+COMMENT-MARK please confirm the 3,300.00 figure
+COMMENT-SECOND-PARAGRAPH
+COMMENT-REPLY-MARK confirmed

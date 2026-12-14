@@ -1,0 +1,26 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_html.py: a page with a windows-1252 meta charset, script, style, noscript, template, comments, an implicit-close table, <pre>, <br>",
+ "markers": {
+  "text": "Payment of 5,560.69 to Aldergrove Utilities Co–operative, reference INV-481699, paid 15 Mar 2026.",
+  "text.br": "Second line after BR-MARK.",
+  "text.pre": "PRE-MARK   col1   col2\nPRE-LINE2  a      b",
+  "text.charset": "Café crème CP1252-MARK € 99.00",
+  "title": "Supplier portal – remittance",
+  "tables_as_rows": "INV-481699\t15 Mar 2026\t5,560.69",
+  "tables_as_rows.trailing_empty": "INV-481700\t16 Mar 2026\t1,000.00",
+  "tables_as_rows.caption": "Lines CAPTION-MARK",
+  "image_alt_text": "[image: Signature ALT-MARK]"
+ },
+ "absent": [
+  "STYLE-NOISE",
+  "SCRIPT-NOISE",
+  "SCRIPT_NOISE",
+  "COMMENT-NOISE",
+  "NOSCRIPT-NOISE",
+  "TEMPLATE-NOISE",
+  "[image: ]",
+  "1,000.00\t"
+ ],
+ "method": "plain"
+}

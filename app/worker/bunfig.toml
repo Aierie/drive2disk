@@ -1,0 +1,5 @@
+# Bun (used by tear model tests): the Worker imports these files as text, as wrangler's rules do.
+[loader]
+".sh" = "text"
+".py" = "text"
+".md" = "text"

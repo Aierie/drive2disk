@@ -1,0 +1,9 @@
+# eml@1+_html@1+_text@1
+Subject: Statement ready STUB-SUBJECT-MARK
+From: Statements <noreply@example.com>
+To: ap@example.org
+Date: Wed, 01 Apr 2026 06:00:00 +0000
+
+STUB-HTML-MARK Your statement for March is ready.
+Balance due 12,345.67 by 30 Apr 2026.
+Account ****4417, sort code withheld.

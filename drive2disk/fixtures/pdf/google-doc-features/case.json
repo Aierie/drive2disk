@@ -1,0 +1,22 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Doc made by eval/native_fixtures.py doc_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "text_layer": "BODY-MARK invoice INV-LAB-0001 total 5,560.69",
+  "text_layer.header": "HEADER-MARK",
+  "text_layer.footer": "FOOTER-MARK",
+  "text_layer.footnote": "FOOTNOTE-MARK",
+  "text_layer.table": "TABLE-MARK-CELL",
+  "image_alt_text": "IMAGE-ALT-MARK"
+ },
+ "same_line": [
+  [
+   "TABLE-MARK-CELL",
+   "8,123.45"
+  ]
+ ],
+ "absent": [
+  "[ocr pass"
+ ],
+ "method": "text_layer"
+}

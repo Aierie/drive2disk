@@ -1,0 +1,10 @@
+# html@2+_html@1+_text@1
+Preheader PREHEADER-MARK
+[image: Harrowgate Tools]
+Dear supplier,
+LAYOUT-PARA-1 Your statement for March is ready.
+LAYOUT-PARA-2 Balance due 12,345.67 by 30 Apr 2026.
+LAYOUT-PARA-3 Regards, Accounts Payable
+Ref	Amount
+NESTED-ROW-MARK	2,000.00
+Footer FOOTER-LAYOUT-MARK | Unsubscribe	Second column SIDE-MARK

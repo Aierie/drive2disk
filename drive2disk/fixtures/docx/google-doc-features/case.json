@@ -1,0 +1,27 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Doc made by eval/native_fixtures.py doc_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "body": "BODY-MARK invoice INV-LAB-0001 total 5,560.69",
+  "body.heading": "HEADING-MARK",
+  "body.link_text": "LINK-MARK",
+  "tables_as_rows": "TABLE-MARK-CELL",
+  "tables_as_rows.amount": "8,123.45",
+  "headers": "HEADER-MARK",
+  "footers": "FOOTER-MARK",
+  "footnotes": "FOOTNOTE-MARK",
+  "image_alt_text": "IMAGE-ALT-MARK"
+ },
+ "same_line": [
+  [
+   "TABLE-MARK-CELL",
+   "8,123.45"
+  ]
+ ],
+ "absent": [
+  "data:image"
+ ],
+ "method": "office",
+ "notes": "The Doc's comment (COMMENT-MARK, added through the Drive API) is in no export format. The picture is replaced by a 1x1 PNG (tools/new_fixture.py --shrink-images).",
+ "twin": "input-2.docx"
+}

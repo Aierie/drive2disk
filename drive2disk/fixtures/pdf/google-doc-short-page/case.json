@@ -1,0 +1,12 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Doc 'clash' whose whole text is CLASH-DOC-MARK (eval/native_lab.py), exported as pdf",
+ "markers": {
+  "text_layer": "CLASH-DOC-MARK"
+ },
+ "absent": [
+  "[ocr pass"
+ ],
+ "method": "text_layer",
+ "twin": "input-2.pdf"
+}

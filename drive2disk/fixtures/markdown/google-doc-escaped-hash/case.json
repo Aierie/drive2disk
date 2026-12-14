@@ -1,0 +1,12 @@
+{
+ "origin": "gdrive-export",
+ "source": "a Google Doc of the synthetic vouchbench corpus (Halvorsen & Pike LLP invoice INV-618320), exported as md by Drive files.export",
+ "markers": {
+  "unescaped.hash": "Invoice #: INV-618320",
+  "text": "| TOTAL DUE | 1,018.44 |"
+ },
+ "absent": [
+  "\\#"
+ ],
+ "method": "plain"
+}

@@ -1,0 +1,13 @@
+{
+ "origin": "upload",
+ "source": "Notepad 'Unicode big endian' shape: UTF-16 BE with BOM, CRLF; made by a stdlib script (synthetic; see the case's source field) gen_plain.py",
+ "markers": {
+  "encoding.utf16be": "Memo UTF16BE-MARK",
+  "text": "Total: 12.345,67 € – Straße"
+ },
+ "absent": [
+  "\u0000",
+  "\r"
+ ],
+ "method": "plain"
+}

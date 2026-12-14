@@ -1,0 +1,18 @@
+{
+ "origin": "upload",
+ "source": "synthetic Outlook message written by make_input.py here (Unicode strings): recipient table with To and Cc, submit time, plain body, a CSV attachment, a PDF attachment over the mini-stream cutoff, an attached Outlook item. Read back by olefile and extract-msg when made.",
+ "markers": {
+  "headers.subject": "Subject: Riverside Library - variation 14 (fire doors)",
+  "headers.from": "From: Noor Haddad <noor@haddad-etudes.example>",
+  "recipients.to": "To: Maya Lindqvist <maya@harbour-trust.example>, Tomás Ortega <tomas@ortega-structures.example>",
+  "recipients.cc": "Cc: Records <records@haddad-etudes.example>",
+  "date.submit": "Date: Mon, 09 Mar 2026 14:30:00 +0000",
+  "body.text": "Variation 14 changes doors D-01 to D-06 to EI60. Cost +£4,320 excluding VAT.",
+  "attachments.csv": "D-01,EI60",
+  "embedded.reply": "The crack is within tolerance; monitor monthly. EMBEDDED-REPLY-311"
+ },
+ "lost": {
+  "attachments_not_read": "PDF-ATTACHMENT-NOT-READ"
+ },
+ "method": "plain"
+}

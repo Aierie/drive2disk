@@ -1,0 +1,32 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Sheet made by eval/native_fixtures.py sheet_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "cells_as_displayed": "5,560.69",
+  "cells_as_displayed.currency": "$1,234.50",
+  "cells_as_displayed.date": "15 Mar 2026",
+  "cells_as_displayed.leading_zero": "007123",
+  "rows_on_one_line": "amount\t5,560.69\t\tHIDDEN-COL-MARK"
+ },
+ "same_line": [
+  [
+   "FORMULA-MARK",
+   "9,876.54"
+  ],
+  [
+   "cross-tab",
+   "77,777.77"
+  ]
+ ],
+ "absent": [
+  "\"5,560.69\"",
+  "\r",
+  "MERGED-MARK\t"
+ ],
+ "lost": {
+  "first_tab_only": "SECOND-TAB-MARK"
+ },
+ "method": "plain",
+ "notes": "Google's csv export holds the first tab only (second and hidden tabs, HIDDEN-TAB-MARK, are absent) with displayed values, hidden column included, and no comment. Its rows equal the xlsx handler's first tab (checked on 149 Sheets of the synthetic corpus). 16-digit numbers are as Google displays them (4417000012345680).",
+ "twin": "input-2.csv"
+}

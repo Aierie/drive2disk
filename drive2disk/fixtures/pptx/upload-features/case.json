@@ -1,0 +1,66 @@
+{
+ "origin": "upload",
+ "source": "synthetic PowerPoint deck, hand-written PresentationML zipped by fixtures/pptx/upload-features/make_input.py (stdlib only)",
+ "markers": {
+  "slides": "Slide 1\nUPLOAD-TITLE-MARK",
+  "slides.footer": "FOOTER-MARK",
+  "slide_order": "Slide 9\nSLIDE-NINE-MARK\nALTCONTENT-CHOICE-MARK\n\f\nSlide 10\nSLIDE-TEN-MARK\n\f\nSlide 11\nSLIDE-ELEVEN-MARK",
+  "hidden_slides": "Slide 4 (hidden)\nHIDDEN-SLIDE-MARK 88,888.88",
+  "groups": "GROUP-OUTER-MARK",
+  "groups.nested": "GROUP-INNER-MARK",
+  "tables_as_rows": "UPLOAD-TABLE-MARK\tfirst line second line\t4,321.00",
+  "tables_as_rows.merged": "MERGED-HEADER-MARK\t\tAmount",
+  "charts": "Chart: CHART-TITLE-MARK",
+  "charts.series": "\tRevenue\tSERIES-NAME-MARK",
+  "charts.cached_values": "Q1-MARK\t1,234.50\t0.25",
+  "charts.float_artefact": "Q2\t5,560.69\t1,000,000.00",
+  "charts.axis_title": "Axis: Quarter",
+  "charts.chartex": "CHARTEX-CAT-MARK\t2,500.00",
+  "smartart": "SMARTART-ROOT-MARK\nSMARTART-CHILD-A\nSMARTART-CHILD-B",
+  "alt_text": "[image: ALT-TEXT-MARK invoice scan]",
+  "notes": "Notes:\nUPLOAD-NOTES-MARK 7,654.32\nsecond notes line",
+  "comments": "Comments:\nLEGACY-COMMENT-MARK about 2,222.22",
+  "comments.modern": "MODERN-COMMENT-MARK 3,333.33",
+  "comments.reply": "Reply: MODERN-REPLY-MARK",
+  "line_breaks": "LINE-ONE-MARK\nLINE-TWO-MARK",
+  "line_breaks.tab": "TAB-LEFT\tTAB-RIGHT",
+  "alt_text.auto_generated": "[image: A screenshot of a computer AUTO-ALT-MARK]"
+ },
+ "same_line": [
+  [
+   "UPLOAD-TABLE-MARK",
+   "4,321.00"
+  ],
+  [
+   "CELL-TAB INSIDE",
+   "17.50"
+  ],
+  [
+   "Q2",
+   "5,560.69"
+  ]
+ ],
+ "absent": [
+  "5C22544A",
+  "{",
+  "<",
+  "Click to add",
+  "Click to edit",
+  "Fixture Author",
+  "photo.jpg",
+  "ALTCONTENT-FALLBACK-MARK",
+  "isn't available in your version",
+  "SMARTART-DRAWING-STALE",
+  "NOTES-HEADER-NOISE",
+  "9999",
+  "12/11/2026",
+  "5560.68",
+  "chart data",
+  "Description automatically generated"
+ ],
+ "lost": {
+  "embedded_objects_not_read": "EMBEDDED-OLE-MARK"
+ },
+ "method": "office",
+ "notes": "Part names run backwards against presentation order (presentation slide 1 is slide11.xml), so only sldIdLst gives the order. The slide-number fields hold a stale 9999 and must not be read; the notes page's header placeholder is not the notes body."
+}

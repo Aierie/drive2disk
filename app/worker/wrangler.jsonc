@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "archil-spike-d",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // A busy Durable Object keeps its old code after a deploy until it hibernates, by default for up to 300 s; ours is
+  // rarely idle during a sync, so a proof run straight after a deploy tested the previous build (13 Dec 2026). 30 s
+  // does not let a sync step finish (an extraction step runs up to about 300 s): the restart ends the job, the new
+  // object waits for the orphaned exec (drain), and its tick starts the sync again (src/folders.ts held()); work
+  // saved by then is kept. npm run deploy then waits for /r/build.
+  "durable_objects": { "bindings": [{ "name": "SPIKE", "class_name": "SpikeD" }], "code_update_strategy": { "mode": "deferred", "max_delay": 30 } },
+  "version_metadata": { "binding": "CF_VERSION" },
+  // Sign-in by identity and /mcp (src/mcp.ts): the OAuth provider's grants and tokens (stored hashed and encrypted).
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "<kv-namespace-id>" }],
+  // The Worker bundles drive2disk/dist/drive2disk.pyz. Building it here, not in an npm pre-script, means every
+  // wrangler deploy or dev rebuilds it: a plain `wrangler deploy` once shipped a stale pyz (13 Dec 2026).
+  "build": { "command": "python3 ../../drive2disk/tools/build_pyz.py ../../drive2disk/dist/drive2disk.pyz", "watch_dir": ["src", "reader", "../../drive2disk"] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SpikeD"] }],
+  "rules": [{ "type": "Text", "globs": ["**/*.sh", "**/*.py", "**/*.md"], "fallthrough": true }, { "type": "Data", "globs": ["**/*.pyz"], "fallthrough": true }],
+  "vars": {
+    "ARCHIL_REGION": "aws-us-east-1",
+    "ARCHIL_DISK_ID": "dsk-<disk-id>",
+    "PUBLIC_BASE": "https://archil-spike-d.example.workers.dev",
+    // The write-back beta (src/writeback.ts): shows "Write back to Drive (beta)" on each space. Nothing is copied
+    // until the admin turns it on for a space and allows drive.file on Google's consent screen.
+    "DS_BETA_WRITEBACK": "1",
+    // Alert emails (src/alerts.ts): the sender, on the domain onboarded for Cloudflare Email Sending.
+    "DS_ALERT_FROM": "drive2disk <alerts@example.com>"
+  },
+  // Alert emails go out through Cloudflare Email Sending; the binding is the permission, no API key.
+  "send_email": [{ "name": "ALERT_EMAIL" }],
+  // Secrets (wrangler secret put): ARCHIL_API_KEY. Later: GOOGLE_CLIENT_SECRET, MS_CLIENT_SECRET.
+  // Gap 40: a 20,000-file sync died while the DO parsed run files and wrote rows (suspected 30 s CPU default).
+  "limits": { "cpu_ms": 300000 },
+  "observability": { "enabled": true }
+}

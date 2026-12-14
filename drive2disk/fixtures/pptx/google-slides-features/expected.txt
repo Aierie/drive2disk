@@ -1,0 +1,15 @@
+# pptx@2
+Slide 1
+SLIDE-TITLE-MARK
+SLIDE-BODY-MARK total 5,560.69
+
+Slide 2
+Table slide
+Item	Amount
+SLIDE-TABLE-MARK	3,210.00
+
+Slide 3
+SLIDE3-MARK
+
+Notes:
+NOTES-MARK 12,345.67

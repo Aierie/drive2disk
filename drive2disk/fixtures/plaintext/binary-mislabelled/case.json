@@ -1,0 +1,10 @@
+{
+ "origin": "upload",
+ "source": "3,000 random bytes with an ASCII string inside, named .txt; made by a stdlib script (synthetic; see the case's source field) gen_plain.py",
+ "markers": {},
+ "lost": {
+  "binary_not_read": "BINARY-MARK"
+ },
+ "method": "plain",
+ "notes": "A file named as text whose bytes are binary is not indexed: random bytes as cp1252 would give false hits. Its name stays searchable."
+}

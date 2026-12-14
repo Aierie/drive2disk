@@ -1,0 +1,29 @@
+{
+ "origin": "upload",
+ "source": "the upload-features deck rewritten with ISO 29500 strict namespace and relationship-type URIs by fixtures/pptx/upload-features/make_input.py (stdlib only)",
+ "markers": {
+  "slides.strict": "Slide 1\nUPLOAD-TITLE-MARK",
+  "slide_order.strict": "Slide 10\nSLIDE-TEN-MARK\n\f\nSlide 11\nSLIDE-ELEVEN-MARK",
+  "hidden_slides.strict": "Slide 4 (hidden)",
+  "groups.strict": "GROUP-INNER-MARK",
+  "tables_as_rows.strict": "UPLOAD-TABLE-MARK\tfirst line second line\t4,321.00",
+  "charts.strict": "Q2\t5,560.69\t1,000,000.00",
+  "smartart.strict": "SMARTART-ROOT-MARK\nSMARTART-CHILD-A",
+  "alt_text.strict": "[image: ALT-TEXT-MARK invoice scan]",
+  "notes.strict": "Notes:\nUPLOAD-NOTES-MARK 7,654.32",
+  "comments.strict": "LEGACY-COMMENT-MARK about 2,222.22",
+  "line_breaks.strict": "LINE-ONE-MARK\nLINE-TWO-MARK"
+ },
+ "absent": [
+  "5C22544A",
+  "Click to add",
+  "Fixture Author",
+  "9999",
+  "ALTCONTENT-FALLBACK-MARK"
+ ],
+ "lost": {
+  "embedded_objects_not_read": "EMBEDDED-OLE-MARK"
+ },
+ "method": "office",
+ "notes": "The text must equal upload-features/expected.txt apart from the first line."
+}

@@ -1,0 +1,32 @@
+# eml@1+_html@1+_text@1
+Subject: Remittance for INV-481699 – March SUBJECT-MARK
+From: Avery Example <avery.example@example.com>
+To: Accounts Payable <ap@example.org>, Jordan Sample <jordan@example.org>
+Cc: Rémi Testeur <remi@example.org>
+Date: Sun, 15 Mar 2026 10:30:00 +0000
+
+Hello,
+
+PLAIN-BODY-MARK We paid invoice INV-481699, total 5,560.69, on 15 Mar 2026.
+Gebühr: 12,50 € QP-MARK — a long line that quoted-printable has to wrap because it is longer than seventy-six characters in all.
+
+Regards,
+Avery
+
+Attachment: Invoice INV-481699.pdf (application/pdf, 301 bytes)
+
+
+Attachment: notes.txt (text/plain, 37 bytes)
+Note TEXT-ATTACH-MARK: café 7,000.00
+
+Attachment: lines.csv (text/csv, 38 bytes)
+Ref,Amount
+CSV-ATTACH-MARK,"2,500.00"
+
+Attachment: Original request.eml (message/rfc822)
+Subject: Original request FORWARDED-SUBJECT-MARK
+From: Supplier Desk <desk@example.org>
+To: ap@example.com
+Date: Mon, 09 Mar 2026 08:15:00 +0000
+
+Please pay INV-481700 FORWARDED-BODY-MARK 1,000.00.

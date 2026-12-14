@@ -1,0 +1,16 @@
+{
+ "origin": "upload",
+ "source": "synthetic AVIF still (ffmpeg libaom-av1 from an ImageMagick-drawn PNG; see ../heic-photo/make_input.py)",
+ "markers": {
+  "ocr.avif": "PHOTO-MARK 2207",
+  "ocr.avif_total": "4,321.00"
+ },
+ "same_line": [
+  [
+   "TOTAL DUE",
+   "4,321.00"
+  ]
+ ],
+ "method": "ocr",
+ "golden": "skip: OCR text depends on the Tesseract version"
+}

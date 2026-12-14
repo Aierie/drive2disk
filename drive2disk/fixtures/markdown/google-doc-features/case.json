@@ -1,0 +1,28 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Doc made by eval/native_fixtures.py doc_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "text": "BODY-MARK invoice INV-LAB-0001 total 5,560.69",
+  "text.heading": "HEADING-MARK",
+  "text.table": "TABLE-MARK-CELL",
+  "text.footnote": "FOOTNOTE-MARK",
+  "text.link": "LINK-MARK",
+  "image_alt_text": "IMAGE-ALT-MARK",
+  "emphasis_removed": "# HEADING-MARK Lab invoice"
+ },
+ "same_line": [
+  [
+   "TABLE-MARK-CELL",
+   "8,123.45"
+  ]
+ ],
+ "absent": [
+  "data:image",
+  "base64,",
+  "**",
+  ":----"
+ ],
+ "method": "plain",
+ "notes": "Export-level losses of Google's md: no header (HEADER-MARK) or footer (FOOTER-MARK), no comment. Pictures arrive as base64 data URIs (here shrunk to a 1x1 PNG). markdown@2: the heading's ** markers and the table delimiter row go.",
+ "twin": "input-2.md"
+}

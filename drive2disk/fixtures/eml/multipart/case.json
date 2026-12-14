@@ -1,0 +1,31 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_eml.py with email.message.EmailMessage (fictional names, example.com/.org): multipart/mixed with alternative (quoted-printable plain, base64 related html with a cid picture), a PDF, a latin-1 text and a csv attachment, and an attached message",
+ "markers": {
+  "headers": "Subject: Remittance for INV-481699 – March SUBJECT-MARK",
+  "headers.from": "From: Avery Example <avery.example@example.com>",
+  "headers.to": "To: Accounts Payable <ap@example.org>, Jordan Sample <jordan@example.org>",
+  "headers.cc": "Cc: Rémi Testeur <remi@example.org>",
+  "headers.date": "Date: Sun, 15 Mar 2026 10:30:00 +0000",
+  "body_plain": "PLAIN-BODY-MARK We paid invoice INV-481699, total 5,560.69, on 15 Mar 2026.",
+  "transfer_decoding": "Gebühr: 12,50 € QP-MARK — a long line that quoted-printable has to wrap because it is longer than seventy-six characters in all.",
+  "attachment_names": "Attachment: Invoice INV-481699.pdf (application/pdf, 301 bytes)",
+  "text_attachments": "Note TEXT-ATTACH-MARK: café 7,000.00",
+  "text_attachments.csv": "CSV-ATTACH-MARK,\"2,500.00\"",
+  "attached_message": "Subject: Original request FORWARDED-SUBJECT-MARK",
+  "attached_message.body": "Please pay INV-481700 FORWARDED-BODY-MARK 1,000.00."
+ },
+ "absent": [
+  "HTML-BODY-MARK",
+  "image001.png",
+  "Content-Transfer-Encoding",
+  "=C3=BC",
+  "fixture-0001@example.com",
+  "JVBERi0"
+ ],
+ "lost": {
+  "attachments_not_read": "ATTACHED-PDF-MARK"
+ },
+ "method": "plain",
+ "notes": "The plain alternative is read, not also the HTML one (HTML-BODY-MARK absent: the same words twice). A picture the HTML shows by cid: is not listed as an attachment."
+}

@@ -1,0 +1,31 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_svg.py, in the shapes Inkscape (sodipodi:role line tspans, metadata), draw.io (switch with foreignObject and a text fallback) and chart tools write",
+ "markers": {
+  "text": "Invoice INV-481699 total 5,560.69",
+  "title_desc": "Process flow TITLE-MARK",
+  "title_desc.desc": "Payment approval steps DESC-MARK",
+  "title_desc.tooltip": "Shape tooltip TOOLTIP-MARK",
+  "multiline_text": "MULTI-LINE-1 Approve\nMULTI-LINE-2 then pay",
+  "multiline_text.dy": "Row\nDY-LINE-MARK",
+  "foreign_object": "FOREIGN-MARK Accounts",
+  "text.link": "LINK-TEXT-MARK",
+  "text.entities": "Café & Co <ENTITY-MARK>"
+ },
+ "same_line": [
+  [
+   "DY-LINE-MARK",
+   "same line"
+  ]
+ ],
+ "absent": [
+  "FALLBACK-DUP",
+  "METADATA-NOISE",
+  "STYLE-NOISE",
+  "SCRIPT_NOISE",
+  "5560.69,1.0",
+  "base64,",
+  "Fixture Author"
+ ],
+ "method": "plain"
+}

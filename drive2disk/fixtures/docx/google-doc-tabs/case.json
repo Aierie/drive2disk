@@ -1,0 +1,18 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Doc made through the Drive API in the lab folder (synthetic text); the two extra tabs was made by hand in the browser; exported by Drive files.export",
+ "markers": {
+  "body": "TAB1-MARK first tab body, invoice INV-TAB-0001",
+  "body.second_tab": "TAB2-MARK",
+  "body.third_tab": "TAB3-MARK"
+ },
+ "same_line": [
+  [
+   "INV-TAB-0001",
+   "TAB1-MARK"
+  ]
+ ],
+ "absent": [],
+ "method": "office",
+ "notes": "A Doc with three tabs: every export format (docx, md, txt, pdf) has every tab's text, in tab order, with nothing marking where a tab starts and no tab names."
+}

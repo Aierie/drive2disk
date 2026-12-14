@@ -1,0 +1,13 @@
+{
+ "origin": "upload",
+ "source": "UTF-16 LE with BOM, tab-separated (.tsv), a line break inside a quoted cell; made by a stdlib script (synthetic; see the case's source field) gen_plain.py",
+ "markers": {
+  "encoding.utf16le": "TSV-MARK-2\tPlain\t8,123.45",
+  "rows_on_one_line.multiline_cell": "TSV-MARK-1\tFreight second line MULTILINE-MARK\t120.00"
+ },
+ "absent": [
+  "\u0000",
+  "\""
+ ],
+ "method": "plain"
+}

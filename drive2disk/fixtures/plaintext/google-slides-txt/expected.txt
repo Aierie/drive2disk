@@ -1,0 +1,12 @@
+# plaintext@2+_text@1
+SLIDE-TITLE-MARK
+SLIDE-BODY-MARK total 5,560.69
+
+Table slide
+Item
+Amount
+SLIDE-TABLE-MARK
+3,210.00
+
+SLIDE3-MARK
+NOTES-MARK 12,345.67

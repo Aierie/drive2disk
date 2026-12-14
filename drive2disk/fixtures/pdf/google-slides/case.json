@@ -1,0 +1,16 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Slides made by eval/native_fixtures.py slides_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "text_layer": "SLIDE-TITLE-MARK",
+  "text_layer.table": "SLIDE-TABLE-MARK",
+  "text_layer.third": "SLIDE3-MARK"
+ },
+ "absent": [
+  "NOTES-MARK",
+  "[ocr pass"
+ ],
+ "method": "text_layer",
+ "notes": "Google's pdf export of Slides has no speaker notes.",
+ "twin": "input-2.pdf"
+}

@@ -1,0 +1,101 @@
+Subject: Remittance for INV-481699 =?utf-8?b?4oCT?= March SUBJECT-MARK
+From: Avery Example <avery.example@example.com>
+To: Accounts Payable <ap@example.org>, Jordan Sample <jordan@example.org>
+Cc: =?utf-8?q?R=C3=A9mi?= Testeur <remi@example.org>
+Date: Sun, 15 Mar 2026 10:30:00 +0000
+Message-ID: <fixture-0001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0089334964021762497=="
+
+--===============0089334964021762497==
+Content-Type: multipart/alternative;
+ boundary="===============4301837334866067391=="
+
+--===============4301837334866067391==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+PLAIN-BODY-MARK We paid invoice INV-481699, total 5,560.69, on 15 Mar 2026.
+Geb=C3=BChr: 12,50 =E2=82=AC QP-MARK =E2=80=94 a long line that quoted-printa=
+ble has to wrap because it is longer than seventy-six characters in all.
+
+Regards,
+Avery
+
+--===============4301837334866067391==
+MIME-Version: 1.0
+Content-Type: multipart/related;
+ boundary="===============1817144764015902144=="
+
+--===============1817144764015902144==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PHA+SGVsbG8sPC9wPjxwPkhUTUwtQk9EWS1NQVJLIFdlIHBhaWQgaW52b2lj
+ZSA8Yj5JTlYtNDgxNjk5PC9iPiwgdG90YWwgNSw1NjAuNjkuPC9wPjx0YWJsZT48dHI+PHRkPklO
+Vi00ODE2OTk8L3RkPjx0ZD41LDU2MC42OTwvdGQ+PC90cj48L3RhYmxlPjxpbWcgc3JjPSJjaWQ6
+bG9nbzEiIGFsdD0iTG9nbyI+PC9ib2R5PjwvaHRtbD4K
+
+--===============1817144764015902144==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="image001.png"
+Content-ID: <logo1>
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8BQDwAEhAGAhKmM
+IQAAAABJRU5ErkJggg==
+
+--===============1817144764015902144==--
+
+--===============4301837334866067391==--
+
+--===============0089334964021762497==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice INV-481699.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMjAwIDEwMF0vQ29udGVudHMgNCAwIFI+
+PmVuZG9iago0IDAgb2JqPDwvTGVuZ3RoIDQ0Pj5zdHJlYW0KQlQgL0YxIDEyIFRmIDEwIDUwIFRk
+IChBVFRBQ0hFRC1QREYtTUFSSykgVGogRVQKZW5kc3RyZWFtIGVuZG9iagp0cmFpbGVyPDwvUm9v
+dCAxIDAgUj4+CiUlRU9GCg==
+
+--===============0089334964021762497==
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="notes.txt"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="iso-8859-1"
+
+Tm90ZSBURVhULUFUVEFDSC1NQVJLOiBjYWbpIDcsMDAwLjAwCg==
+
+--===============0089334964021762497==
+Content-Type: text/csv; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="lines.csv"
+MIME-Version: 1.0
+
+Ref,Amount
+CSV-ATTACH-MARK,"2,500.00"
+
+--===============0089334964021762497==
+Content-Type: message/rfc822
+Content-Transfer-Encoding: 8bit
+Content-Disposition: attachment; filename="Original request.eml"
+MIME-Version: 1.0
+
+Subject: Original request FORWARDED-SUBJECT-MARK
+From: Supplier Desk <desk@example.org>
+To: ap@example.com
+Date: Mon, 09 Mar 2026 08:15:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Please pay INV-481700 FORWARDED-BODY-MARK 1,000.00.
+
+--===============0089334964021762497==--

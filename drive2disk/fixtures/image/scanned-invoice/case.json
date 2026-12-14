@@ -1,0 +1,12 @@
+{
+ "origin": "upload",
+ "source": "vouchbench/worlds/v1 synthetic scanned invoice (a Corvid Data Systems jpg)",
+ "markers": {
+  "ocr": "COR/819498",
+  "ocr.total": "6,038.46",
+  "ocr.po": "PO-99332"
+ },
+ "method": "ocr",
+ "notes": "PO-99332 is read correctly only by the enhanced pass (the others read P0-99332): the reason all passes are kept.",
+ "golden": "skip: OCR text depends on the Tesseract version"
+}

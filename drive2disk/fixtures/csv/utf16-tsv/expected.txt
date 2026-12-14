@@ -1,0 +1,4 @@
+# csv@1+_text@1
+Ref	Description	Amount
+TSV-MARK-1	Freight second line MULTILINE-MARK	120.00
+TSV-MARK-2	Plain	8,123.45

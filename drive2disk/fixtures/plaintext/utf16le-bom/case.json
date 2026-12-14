@@ -1,0 +1,16 @@
+{
+ "origin": "upload",
+ "source": "Excel 'Unicode text' shape: UTF-16 LE with BOM, tab-separated, CRLF; made by a stdlib script (synthetic; see the case's source field) gen_plain.py",
+ "markers": {
+  "encoding.utf16le": "Café Lumière SARL UTF16LE-MARK",
+  "text.row": "INV-481699\tCafé Lumière SARL UTF16LE-MARK\t5,560.69",
+  "text.nordic": "København ApS"
+ },
+ "absent": [
+  "\u0000",
+  "\r",
+  "﻿"
+ ],
+ "method": "plain",
+ "notes": "plaintext@1 refused these bytes in the fallback (NUL) and decoded them as UTF-8 with replacement when named .txt: every other character a NUL, nothing searchable."
+}

@@ -1,0 +1,13 @@
+# svg@1
+Process flow TITLE-MARK
+Payment approval steps DESC-MARK
+Invoice INV-481699 total 5,560.69
+MULTI-LINE-1 Approve
+MULTI-LINE-2 then pay
+Row
+DY-LINE-MARKsame line
+LINK-TEXT-MARK
+Shape tooltip TOOLTIP-MARK
+FOREIGN-MARK Accounts
+Payable 1,234.50
+Café & Co <ENTITY-MARK>

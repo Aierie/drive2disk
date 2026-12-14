@@ -1,0 +1,26 @@
+Content-Type: multipart/alternative;
+ boundary="===============2859193727628787215=="
+MIME-Version: 1.0
+Subject: Statement ready STUB-SUBJECT-MARK
+From: Statements <noreply@example.com>
+To: ap@example.org
+Date: Wed, 01 Apr 2026 06:00:00 +0000
+
+--===============2859193727628787215==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+VmlldyB0aGlzIGUtbWFpbCBpbiB5b3VyIGJyb3dzZXIuCg==
+
+--===============2859193727628787215==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PHRhYmxlPjx0cj48dGQ+PHA+U1RVQi1IVE1MLU1BUksgWW91ciBzdGF0ZW1l
+bnQgZm9yIE1hcmNoIGlzIHJlYWR5LjwvcD48cD5CYWxhbmNlIGR1ZSAxMiwzNDUuNjcgYnkgMzAg
+QXByIDIwMjYuPC9wPjxwPkFjY291bnQgKioqKjQ0MTcsIHNvcnQgY29kZSB3aXRoaGVsZC48L3A+
+PC90ZD48L3RyPjwvdGFibGU+PC9ib2R5PjwvaHRtbD4=
+
+--===============2859193727628787215==--

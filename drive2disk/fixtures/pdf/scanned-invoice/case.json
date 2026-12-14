@@ -1,0 +1,11 @@
+{
+ "origin": "upload",
+ "source": "vouchbench/worlds/v1 synthetic scanned invoice (Shared/Scanner Inbox/scan_93431.pdf)",
+ "markers": {
+  "ocr_of_scanned_pages": "757225",
+  "ocr_of_scanned_pages.total": "5,560.69",
+  "ocr_of_scanned_pages.vendor": "Kestrel Security Group"
+ },
+ "method": "ocr",
+ "golden": "skip: OCR text depends on the Tesseract version"
+}

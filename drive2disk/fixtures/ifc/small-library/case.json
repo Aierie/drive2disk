@@ -1,0 +1,18 @@
+{
+ "origin": "upload",
+ "source": "synthetic IFC4 STEP file written by hand for this fixture (a small library: project, site, building, storey, space, door, window, wall, a property set and a quantity set)",
+ "markers": {
+  "header.author": "Author: Noor Haddad",
+  "header.schema": "Schema: IFC4",
+  "objects.project": "Project: Riverside Library - Riverside Branch Library, phase 2",
+  "objects.space": "Space: 101 - Children's reading room",
+  "objects.door": "Door: D-01 - Single swing - Fire door between stair and lobby",
+  "properties.pset": "Door D-01 / Pset_DoorCommon / FireRating: EI60",
+  "properties.quantity": "Space 101 / Qto_SpaceBaseQuantities / NetFloorArea: 86.5",
+  "escapes.x2": "Haddad Études"
+ },
+ "lost": {
+  "geometry_not_read": "12345.678"
+ },
+ "method": "plain"
+}

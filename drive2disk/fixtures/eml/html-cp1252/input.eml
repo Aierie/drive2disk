@@ -1,0 +1,11 @@
+Content-Type: text/html; charset="windows-1252"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Subject: =?iso-8859-1?q?Facture_r=E9gl=E9e_CP1252-SUBJECT-MARK?=
+From: =?iso-8859-1?q?Ren=E9e_Exemple?= <renee@example.org>
+To: ap@example.com
+Date: Tue, 17 Mar 2026 14:00:00 +0100
+
+<html><head><title>x</title><style>p{color:red}</style></head><body><p>Fact=
+ure n=B0 FAC-2026-0099 HTML-ONLY-MARK</p><p>Montant=A0: 3=A0210,00 =80</p><=
+p>Cordialement</p></body></html>

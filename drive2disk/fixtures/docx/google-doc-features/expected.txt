@@ -1,0 +1,20 @@
+# docx@3+_ooxml@1
+HEADING-MARK Lab invoice
+BODY-MARK invoice INV-LAB-0001 total 5,560.69
+See the source: LINK-MARK
+Item	Qty	Amount
+TABLE-MARK-CELL	2	8,123.45
+Freight	1	120.00
+Picture follows.
+[image: IMAGE-ALT-MARK]
+Footnote anchor here.
+End of document.
+
+Header:
+HEADER-MARK Harrowgate Tools Inc
+
+Footer:
+FOOTER-MARK confidential
+
+Footnotes:
+FOOTNOTE-MARK

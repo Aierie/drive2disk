@@ -1,0 +1,15 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Doc made through the Drive API in the lab folder (synthetic text); the suggestions (one insertion, one deletion) was made by hand in the browser; exported by Drive files.export",
+ "markers": {
+  "body": "SUGGEST-BASE-MARK invoice INV-SUG-0001 total 1,111.11",
+  "tracked_changes.insertion": "This word will be deleted: end. SUGGEST-ADD-MARK",
+  "tracked_changes.deletion": "Tracked deletions:\nSUGGEST-DEL-MARK"
+ },
+ "absent": [
+  "deleted: SUGGEST-DEL-MARK",
+  "Fixture Author"
+ ],
+ "method": "office",
+ "notes": "Open suggestions in a Google Doc export to docx as tracked changes (w:ins, w:del with the suggester as author). The body reads as if they were accepted; the suggested deletion is still in the Doc, so it is kept in its own part. Other formats differ: txt has the Doc without suggestions (no SUGGEST-ADD-MARK), md and pdf have both inline."
+}

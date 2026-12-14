@@ -1,0 +1,24 @@
+{
+  "name": "archil-spike-d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "python3 ../../drive2disk/tools/build_pyz.py ../../drive2disk/dist/drive2disk.pyz",
+    "typecheck": "npm run prebuild && tsc --noEmit",
+    "lint:reader": "python3 test/lint-reader.py && python3 test/reader-cut.py",
+    "deploy": "npm run prebuild && npm run -s lint:reader && sh scripts/deploy.sh",
+    "docs": "node --experimental-strip-types scripts/gen-docs.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "test:tear": "tear test test/tear/access.tear.ts --runs 300 && tear test test/tear/sync.tear.ts --runs 300 && tear test test/tear/reader.tear.ts --runs 300"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "^0.3.1",
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "disk": "^1.19.2",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.172.1"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.2"
+  }
+}

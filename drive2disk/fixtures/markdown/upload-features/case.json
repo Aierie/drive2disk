@@ -1,0 +1,33 @@
+{
+ "origin": "upload",
+ "source": "hand-written markdown (synthetic): emphasis, escapes, code, tables, images; see the input",
+ "markers": {
+  "emphasis_removed": "Total 5,560.69 paid to Aldergrove Utilities on 15 Mar 2026;",
+  "emphasis_removed.heading": "# Payment run PR-2026-03 notes",
+  "unescaped": "2 * 3 * 4 = 24 and *not emphasis* ESCAPE-MARK, path C:\\exports\\march.",
+  "text.code_span_kept": "`run_id = PR\\#42 **raw**`",
+  "text.fence_kept": "total = a * b * c  # FENCE-MARK \\# **kept**",
+  "text.intraword": "intraword 2*3*4 and file_name_v2.csv SNAKE-MARK",
+  "text.spaced_stars": "5 * 3 * 2",
+  "text.hard_break": "next line after HARDBREAK-MARK\nand after",
+  "text.table_no_pipes": "NOPIPE-ROW-MARK | 1,000.00",
+  "text.link_url": "(https://example.com/a_b_c_/portal?x=**y**) LINK-MARK",
+  "text.ref_def_url": "https://example.com/charts/run_2026_03.png",
+  "image_alt_text": "[image: Chart of payments CHART-ALT-MARK]",
+  "image_alt_text.inline_data": "[image: inline pic INLINE-ALT-MARK]"
+ },
+ "same_line": [
+  [
+   "PIPE-ROW-MARK",
+   "2,000.00"
+  ]
+ ],
+ "absent": [
+  "base64,",
+  "|-----|",
+  "**PIPE-ROW-MARK**",
+  "HARDBREAK-MARK\\"
+ ],
+ "method": "plain",
+ "notes": "Emphasis is removed by CommonMark flanking rules, never intraword or around spaced stars; escapes are removed outside code spans and fences."
+}

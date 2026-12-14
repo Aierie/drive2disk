@@ -1,0 +1,15 @@
+# html@2+_html@1+_text@1
+Supplier portal – remittance
+Home
+Remittances
+Remittance advice RA-2026-0042
+Payment of 5,560.69 to Aldergrove Utilities Co–operative, reference INV-481699, paid 15 Mar 2026.
+Second line after BR-MARK.
+PRE-MARK   col1   col2
+PRE-LINE2  a      b
+Lines CAPTION-MARK
+Invoice	Date	Amount
+INV-481699	15 Mar 2026	5,560.69
+INV-481700	16 Mar 2026	1,000.00
+Café crème CP1252-MARK € 99.00
+[image: Signature ALT-MARK]

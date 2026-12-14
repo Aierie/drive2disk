@@ -1,0 +1,29 @@
+# msg@1+_cfb@1+_html@1+_text@1
+Subject: Riverside Library - variation 14 (fire doors)
+From: Noor Haddad <noor@haddad-etudes.example>
+To: Maya Lindqvist <maya@harbour-trust.example>, Tomás Ortega <tomas@ortega-structures.example>
+Cc: Records <records@haddad-etudes.example>
+Date: Mon, 09 Mar 2026 14:30:00 +0000
+
+Maya,
+
+Variation 14 changes doors D-01 to D-06 to EI60. Cost +£4,320 excluding VAT.
+Please confirm by 13 March.
+
+Noor
+
+Attachment: door-schedule.csv (text/csv, 32 bytes)
+door,rating
+D-01,EI60
+D-02,EI60
+
+Attachment: variation-14.pdf (application/pdf, 5035 bytes)
+
+
+Attachment: Re: slab S3 crack (Outlook item)
+Subject: Re: slab S3 crack
+From: Tomás Ortega <tomas@ortega-structures.example>
+To: Noor Haddad <noor@haddad-etudes.example>
+Date: Mon, 09 Mar 2026 14:30:00 +0000
+
+The crack is within tolerance; monitor monthly. EMBEDDED-REPLY-311

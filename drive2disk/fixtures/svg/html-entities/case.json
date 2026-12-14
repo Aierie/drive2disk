@@ -1,0 +1,13 @@
+{
+ "origin": "upload",
+ "source": "one-line SVG written by a stdlib script (synthetic) with HTML entity names, undefined in XML",
+ "markers": {
+  "text": "Total 5,560.69 été NBSP-ENTITY-MARK & co"
+ },
+ "absent": [
+  "&nbsp;",
+  "&eacute;"
+ ],
+ "method": "plain",
+ "notes": "expat stops at an undefined entity; the handler re-reads the file with HTML entity names turned into character references."
+}

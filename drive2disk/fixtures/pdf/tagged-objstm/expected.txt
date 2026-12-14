@@ -1,0 +1,8 @@
+# pdf@2+_ocr@1
+OBJSTM-BODY-MARK invoice INV-OBJ-0002 total 1,234.56
+
+Alt text:
+Photo of a café receipt OBJSTM-ALT-MARK
+
+Actual text:
+FORMULA-ACTUAL-MARK f(x) (total)

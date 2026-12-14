@@ -1,0 +1,14 @@
+{
+ "origin": "upload",
+ "source": "a legacy Windows-1252 text file with CRLF; made by a stdlib script (synthetic; see the case's source field) gen_plain.py",
+ "markers": {
+  "encoding.cp1252": "Café crème – “paid” 15 Mar 2026: € 5,560.69",
+  "text": "Supplier’s ref: INV-481699"
+ },
+ "absent": [
+  "�",
+  "\r"
+ ],
+ "method": "plain",
+ "notes": "plaintext@1 decoded as UTF-8 with replacement: 'Caf� cr�me'."
+}

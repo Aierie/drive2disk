@@ -1,0 +1,53 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Sheet made by eval/native_fixtures.py sheet_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "cells_as_displayed.amount": "5,560.69",
+  "cells_as_displayed.currency": "$1,234.50",
+  "cells_as_displayed.date": "15 Mar 2026",
+  "cells_as_displayed.percent": "12.5%",
+  "cells_as_displayed.merged": "MERGED-MARK",
+  "cells_as_displayed.long_number": "4417000012345678",
+  "cells_as_displayed.leading_zero": "007123",
+  "cells_as_displayed.hidden_col": "HIDDEN-COL-MARK",
+  "formula_results": "9,876.54",
+  "formula_results.cross_tab": "cross-tab\t77,777.77",
+  "all_tabs": "Tab: Second",
+  "all_tabs.second": "SECOND-TAB-MARK",
+  "hidden_tabs": "Tab: Hidden (hidden)",
+  "hidden_tabs.mark": "HIDDEN-TAB-MARK",
+  "hidden_tabs.amount": "99,999.99",
+  "comments": "Ledger!A1: SHEET-COMMENT-MARK",
+  "cells_as_displayed.long_number_as_number": "long-as-number\t4417000012345680",
+  "hidden_cells.column": "amount\t5,560.69\t\tHIDDEN-COL-MARK\t(hidden column D)",
+  "merged_cells": "MERGED-MARK"
+ },
+ "same_line": [
+  [
+   "FORMULA-MARK",
+   "9,876.54"
+  ],
+  [
+   "SECOND-TAB-MARK",
+   "77,777.77"
+  ],
+  [
+   "amount",
+   "5,560.69"
+  ],
+  [
+   "HIDDEN-COL-MARK",
+   "hidden"
+  ]
+ ],
+ "absent": [
+  "Your version of Excel allows",
+  "[Threaded comment]",
+  "SUM(",
+  "Fixture Author",
+  "tc={"
+ ],
+ "method": "office",
+ "notes": "Cross-rendition: rendition-first-tab.csv is Google's csv export of the same Sheet (the first tab as Sheets displays it); the first tab here matches it cell by cell, hidden column included (the csv has no marker for hidden). long-as-number is the double 4417000012345678 under format \"0\": Sheets and Excel display 15 significant digits, 4417000012345680, and so does the text (the same digits stored as text, row \"long\", keep all 16). Account metadata scrubbed (xl/persons/person.xml).",
+ "twin": "input-2.xlsx"
+}

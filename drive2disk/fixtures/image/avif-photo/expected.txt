@@ -1,0 +1,13 @@
+# image@2+_ocr@1
+[ocr pass psm6]
+Receipt PHOTO-MARK 2207
+TOTAL DUE 4,321.00
+
+[ocr pass psm4]
+Receipt PHOTO-MARK 2207
+
+TOTAL DUE 4,321.00
+
+[ocr pass psm6-enhanced]
+Receipt PHOTO-MARK 2207
+TOTAL DUE 4,321.00

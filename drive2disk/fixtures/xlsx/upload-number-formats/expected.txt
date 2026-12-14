@@ -1,0 +1,58 @@
+# xlsx@2+_numfmt@3
+Tab: Formats
+nf-builtin-2	1234.50
+nf-builtin-3	1,234,568
+nf-builtin-4	5,560.69
+nf-builtin-7-currency-negative	($1,234.50)
+nf-builtin-9	26%
+nf-builtin-10	12.35%
+nf-builtin-11	1.23E+05
+nf-builtin-12	1 1/4
+nf-builtin-13	5/16
+nf-builtin-14	3/15/2026
+nf-builtin-15	15-Mar-26
+nf-builtin-18	6:00 PM
+nf-builtin-22	3/15/2026 12:00
+nf-builtin-37-negative	(1,234)
+nf-builtin-43-negative	(1,234.50)
+nf-builtin-44-zero	$-
+nf-builtin-44	$1,234.50
+nf-builtin-46-elapsed	36:00:00
+nf-builtin-47	00:01.5
+nf-builtin-48	12.3E+3
+nf-builtin-49-text	7123
+nf-locale-id-31	3/15/2026
+nf-red-negative	-42.50
+nf-paren-negative	(42.50)
+nf-zero-section	zero
+nf-condition-big	big 1,500
+nf-condition-negative	neg 7
+nf-condition-else	small 7
+nf-quoted-literal	Total: 12.5 units
+nf-escaped-literal	12.5 kg
+nf-thousands	9,876,543.21
+nf-scale-thousands	1,235K
+nf-scale-millions	1.2M
+nf-percent	5.25%
+nf-scientific-small	1.23E-04
+nf-fraction-eighths	2 3/8
+nf-currency-euro-locale	€1,234.50
+nf-currency-code-suffix	1,234.50 GBP
+nf-currency-euro2	€ 1,234.50
+nf-date-long	Sunday, March 15, 2026
+nf-date-time	2026-03-15 18:00:00
+nf-system-long-date	Sunday, March 15, 2026
+nf-time-ampm	2:30 PM
+nf-elapsed-minutes	90:00
+nf-fractional-seconds	00:01.25
+nf-month-then-minute	3/15 12:15
+nf-1900-leap-day	1900-02-29
+nf-phone-literals	(555) 123-4567
+nf-leading-zeros	02134
+nf-colour-index	5.0
+nf-padding	1,234
+nf-general-float	0.3
+nf-general-big	1E+20
+nf-15-digits	4417000012345680
+nf-round-half-up	2.68
+nf-text-section	Ref: TEXT-FMT-MARK

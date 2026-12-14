@@ -1,0 +1,60 @@
+# image@2+_ocr@1
+[ocr pass psm6]
+Corvid Data Systems Ltd
+
+452 Mill Road
+
+INVOICE
+
+Invoice No: COR/819498
+
+Date: 2026-01-09
+
+Bill to: Harrowgate Tools Inc
+
+PO reference: P0-99332
+
+Service period: January 2026
+
+Managed cloud hosting 5,578.26
+Sales tax 460.20
+TOTAL DUE 6,038.46
+Terms: Net 30
+
+[ocr pass psm4]
+Corvid Data Systems Ltd
+452 Mill Road
+
+INVOICE
+
+Invoice No: COR/819498
+
+Date: 2026-01-09
+
+Bill to: Harrowgate Tools Inc
+PO reference: P0-99332
+Service period: January 2026
+
+Managed cloud hosting
+
+5,578.26
+Sales tax 460.20
+TOTAL DUE 6,038.46
+
+Terms: Net 30
+
+[ocr pass psm6-enhanced]
+Corvid Data Systems Ltd
+
+452 Mill Road
+INVOICE
+
+i Invoice No: COR/819498
+Date: 2026-61-99
+Bill to: Harrowgate Tools Inc
+PO reference: PO-99332
+Service period: January 2626
+Managed cloud hosting 5,578.26
+Sales tax 460.206
+TOTAL DUE 6,038.46
+Terms: Net 30

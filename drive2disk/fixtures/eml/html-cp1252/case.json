@@ -1,0 +1,17 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_eml.py with email.mime: a single text/html part in windows-1252, quoted-printable, an RFC 2047 ISO-8859-1 subject and sender, CRLF line ends",
+ "markers": {
+  "headers": "Subject: Facture réglée CP1252-SUBJECT-MARK",
+  "headers.from": "From: Renée Exemple <renee@example.org>",
+  "body_html": "Facture n° FAC-2026-0099 HTML-ONLY-MARK",
+  "charset": "Montant : 3 210,00 €"
+ },
+ "absent": [
+  "<p>",
+  "p{color",
+  "\r",
+  "=?iso"
+ ],
+ "method": "plain"
+}

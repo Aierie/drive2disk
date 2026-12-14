@@ -1,0 +1,9 @@
+# eml@1+_html@1+_text@1
+Subject: Facture réglée CP1252-SUBJECT-MARK
+From: Renée Exemple <renee@example.org>
+To: ap@example.com
+Date: Tue, 17 Mar 2026 14:00:00 +0100
+
+Facture n° FAC-2026-0099 HTML-ONLY-MARK
+Montant : 3 210,00 €
+Cordialement

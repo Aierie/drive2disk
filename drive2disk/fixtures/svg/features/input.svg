@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with a drawing program (synthetic fixture) -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     width="800" height="600" viewBox="0 0 800 600">
+  <title>Process flow TITLE-MARK</title>
+  <desc>Payment approval steps DESC-MARK</desc>
+  <metadata><rdf:RDF><cc:Work><dc:creator><cc:Agent><dc:title>Fixture Author METADATA-NOISE</dc:title></cc:Agent></dc:creator></cc:Work></rdf:RDF></metadata>
+  <style>.label { font: 12px sans-serif; } /* STYLE-NOISE */</style>
+  <script type="text/javascript">var SCRIPT_NOISE = 1;</script>
+  <defs><linearGradient id="g1"><stop offset="0" stop-color="#fff"/></linearGradient></defs>
+  <g id="layer1">
+    <rect x="10" y="10" width="200" height="80" fill="url(#g1)"/>
+    <path d="M 10.5,20.25 L 300.125,40.5 C 12.34,56.78 90.12,34.56 5560.69,1.0 Z" stroke="#000"/>
+    <text x="20" y="40" class="label">Invoice <tspan font-weight="bold">INV-481699</tspan> total 5,560.69</text>
+    <text xml:space="preserve" x="20" y="100" sodipodi:linespacing="125%"><tspan sodipodi:role="line" x="20" y="100">MULTI-LINE-1 Approve</tspan><tspan sodipodi:role="line" x="20" y="115">MULTI-LINE-2 then pay</tspan></text>
+    <text x="20" y="160">Row <tspan dy="1.2em" x="20">DY-LINE-MARK</tspan><tspan dy="0">same line</tspan></text>
+    <a xlink:href="https://example.com/x"><text x="20" y="200">LINK-TEXT-MARK</text></a>
+    <image x="400" y="10" width="10" height="10" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="/>
+    <g><title>Shape tooltip TOOLTIP-MARK</title><circle cx="500" cy="300" r="20"/></g>
+  </g>
+  <switch>
+    <foreignObject x="300" y="300" width="200" height="60" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="display:flex"><div>FOREIGN-MARK Accounts</div><div>Payable 1,234.50</div></div>
+    </foreignObject>
+    <text x="300" y="320">FOREIGN-MARK Accounts Payable 1,234.50 FALLBACK-DUP</text>
+  </switch>
+  <text x="20" y="400">Caf&#233; &amp; Co &lt;ENTITY-MARK&gt;</text>
+</svg>

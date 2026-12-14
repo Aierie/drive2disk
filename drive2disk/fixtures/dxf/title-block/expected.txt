@@ -1,0 +1,19 @@
+# dxf@1+_text@1
+Drawing properties
+Title: Riverside Library - Ground floor plan
+Author: Noor Haddad
+
+Text on the drawing
+DRAWING_NO (Drawing number): A-201
+REV (Revision): C
+[A-ANNO-TEXT] CHILDREN'S READING ROOM
+[A-DOOR] D-01 Fire door EI60, ⌀ 900
+[A-ANNO-TEXT] GENERAL NOTES
+[A-ANNO-TEXT] 1. All dimensions in mm.
+[A-ANNO-TEXT] 2. Floor finish to be confirmed by client; slab level +0.150 ° check étage.
+[A-ANNO-TEXT] clear opening
+
+Layers and blocks
+Layer: A-DOOR
+Layer: A-ANNO-TEXT
+Block: TITLE-BLOCK-A1

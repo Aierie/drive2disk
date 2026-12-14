@@ -1,0 +1,69 @@
+# pptx@2
+Slide 1
+UPLOAD-TITLE-MARK
+LINE-ONE-MARK
+LINE-TWO-MARK
+TAB-LEFT	TAB-RIGHT
+FOOTER-MARK
+
+Notes:
+UPLOAD-NOTES-MARK 7,654.32
+second notes line
+
+Slide 2
+Grouped shapes
+GROUP-OUTER-MARK
+GROUP-INNER-MARK
+[image: ALT-TEXT-MARK invoice scan]
+[image: A screenshot of a computer AUTO-ALT-MARK]
+
+Slide 3
+Table slide
+MERGED-HEADER-MARK		Amount
+UPLOAD-TABLE-MARK	first line second line	4,321.00
+CELL-TAB INSIDE		17.50
+
+Slide 4 (hidden)
+HIDDEN-SLIDE-MARK 88,888.88
+
+Slide 5
+Chart slide
+Chart: CHART-TITLE-MARK
+	Revenue	SERIES-NAME-MARK
+Q1-MARK	1,234.50	0.25
+Q2	5,560.69	1,000,000.00
+Q3	-12.00	7.00
+Axis: Quarter
+
+Slide 6
+SmartArt slide
+SMARTART-ROOT-MARK
+SMARTART-CHILD-A
+SMARTART-CHILD-B
+
+Slide 7
+Legacy comment slide
+
+Comments:
+LEGACY-COMMENT-MARK about 2,222.22
+
+Slide 8
+Modern comment slide
+
+Comments:
+MODERN-COMMENT-MARK 3,333.33
+Reply: MODERN-REPLY-MARK
+
+Slide 9
+SLIDE-NINE-MARK
+ALTCONTENT-CHOICE-MARK
+
+Slide 10
+SLIDE-TEN-MARK
+
+Slide 11
+SLIDE-ELEVEN-MARK
+Chart: Waterfall title
+	Balance
+CHARTEX-CAT-MARK	2,500.00
+Closing	31,415.90

@@ -1,0 +1,15 @@
+{
+ "origin": "upload",
+ "source": "synthetic WebVTT written for this fixture: voice tags, cue settings, markup, a karaoke timestamp, a rolling-caption repeat, NOTE and STYLE blocks, a cue past one hour",
+ "markers": {
+  "cues.first": "Morning everyone, this is the Riverside coordination call.",
+  "timestamps.minutes": "[12:04] Tomás: The retaining wall",
+  "timestamps.hours": "[1:02:03] Action: Noor to send the IFC model by Friday.",
+  "speakers.voice": "Maya: Morning everyone",
+  "markup.entities": "second survey & a new quote."
+ },
+ "lost": {
+  "notes_not_read": "PRIVATE-NOTE-7731"
+ },
+ "method": "plain"
+}

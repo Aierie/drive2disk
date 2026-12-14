@@ -1,0 +1,34 @@
+# xlsx@2+_numfmt@3
+Tab: Summary & <Notes>
+SUMMARY-MARK	77,777.77
+Header: HEADER-MARK	Page [page] of [pages]
+Footer: FOOTER-MARK Summary & <Notes> & more
+
+Tab: Data
+Item	Amount	Internal	Flag	(hidden column C)
+RICH-TEXT-MARK	1,234.50	HIDDEN-COL-VALUE	TRUE	(hidden column C)
+HIDDEN-ROW-MARK	99.50		FALSE	(hidden row)
+INLINE-MARK	#N/A		#DIV/0!
+MERGED-ANCHOR			AFTER-MERGE
+FORMULA-CACHED	1,334.00		STR-RESULT-MARK
+FORMULA-NO-CACHE
+NO-REF-A	0.3
+					FAR-CELL
+LINE-ONE LINE-TWO and UNDER_x0041_SCORE
+Formulas without cached values: B7
+
+Tab: Secret (hidden)
+SECRET-TAB-MARK
+
+Tab: Deep (very hidden)
+	VERY-HIDDEN-MARK	4,321.00
+
+Tab: Chart1 (chart)
+
+
+Comments:
+'Summary & <Notes>'!A1 (resolved): THREADED-MARK on the summary
+'Summary & <Notes>'!A1 reply: THREAD-REPLY-MARK
+Data!B2: NOTE-MARK about the amount
+Data!D2: LEGACY-THREAD-MARK
+Data!D2 reply: LEGACY-REPLY-MARK

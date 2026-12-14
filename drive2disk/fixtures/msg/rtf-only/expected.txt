@@ -1,0 +1,6 @@
+# msg@1+_cfb@1+_html@1+_text@1
+Subject: Old client letter
+From: Records <records@haddad-etudes.example>
+To: Noor Haddad <noor@haddad-etudes.example>
+Date: Thu, 02 May 2019 08:00:00 +0000
+

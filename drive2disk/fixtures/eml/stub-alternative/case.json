@@ -1,0 +1,13 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_eml.py: multipart/alternative whose text/plain is a 'view in browser' stub",
+ "markers": {
+  "headers": "Subject: Statement ready STUB-SUBJECT-MARK",
+  "body_html": "STUB-HTML-MARK Your statement for March is ready.",
+  "body_html.layout": "Balance due 12,345.67 by 30 Apr 2026."
+ },
+ "absent": [
+  "View this e-mail in your browser"
+ ],
+ "method": "plain"
+}

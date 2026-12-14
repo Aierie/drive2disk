@@ -1,0 +1,11 @@
+{
+ "origin": "upload",
+ "source": "synthetic Outlook message written by make_input.py here whose only body is an RTF stream; the stream is a placeholder, not valid compressed RTF, since it is not read",
+ "markers": {
+  "headers.subject_rtf": "Subject: Old client letter"
+ },
+ "lost": {
+  "rtf_only_body": "RTF-ONLY-BODY"
+ },
+ "method": "plain"
+}

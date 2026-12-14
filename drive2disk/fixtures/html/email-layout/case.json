@@ -1,0 +1,23 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_html.py: an HTML e-mail body with nested layout tables, a hidden preheader with zero-width padding, a data table inside a layout cell",
+ "markers": {
+  "text": "LAYOUT-PARA-2 Balance due 12,345.67 by 30 Apr 2026.",
+  "text.preheader": "Preheader PREHEADER-MARK",
+  "tables_as_rows": "NESTED-ROW-MARK\t2,000.00",
+  "image_alt_text": "[image: Harrowgate Tools]"
+ },
+ "same_line": [
+  [
+   "FOOTER-LAYOUT-MARK",
+   "SIDE-MARK"
+  ]
+ ],
+ "absent": [
+  "​",
+  "‌",
+  "LAYOUT-PARA-1 Your statement for March is ready. LAYOUT-PARA-2"
+ ],
+ "method": "plain",
+ "notes": "A layout row whose cell holds a nested table or more than 3 lines is written line by line, so an e-mail is not one long line; data rows stay on one line."
+}

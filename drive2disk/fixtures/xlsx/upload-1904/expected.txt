@@ -1,0 +1,5 @@
+# xlsx@2+_numfmt@3
+Tab: Mac
+d1904-zero	1 Jan 1904
+d1904-serial	19 Jun 2024
+d1904-datetime	2024-06-19 12:00

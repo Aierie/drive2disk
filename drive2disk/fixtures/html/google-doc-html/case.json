@@ -1,0 +1,36 @@
+{
+ "origin": "gdrive-export",
+ "source": "made by a stdlib script (synthetic): gen_html.py, hand-written in the shape of Google Docs' 'Web page (.html, zipped)' export of the doc_features Doc (class-styled spans, <p> in every cell, #ftnt footnotes, redirect-wrapped links). input-2 differs only in the links' ust= timestamp, as two real exports do.",
+ "markers": {
+  "text": "BODY-MARK invoice INV-LAB-0001 total 5,560.69",
+  "text.header": "HEADER-MARK Harrowgate Tools Inc",
+  "text.footer": "FOOTER-MARK confidential",
+  "text.footnote": "[1] FOOTNOTE-MARK",
+  "text.link": "See the source: LINK-MARK",
+  "title": "Lab invoice TITLE-MARK",
+  "tables_as_rows": "TABLE-MARK-CELL\t2\t8,123.45",
+  "tables_as_rows.cell_paragraphs": "Freight CELL-PARA-MARK second paragraph\t1\t120.00",
+  "image_alt_text": "[image: IMAGE-ALT-MARK]",
+  "entities": "Café & Co — ENTITY-MARK <net> 30 days €1,234.50"
+ },
+ "same_line": [
+  [
+   "TABLE-MARK-CELL",
+   "8,123.45"
+  ]
+ ],
+ "absent": [
+  "font-family",
+  "<span",
+  "&amp;",
+  " ",
+  "google.com/url"
+ ],
+ "lost": {
+  "link_targets": "https://example.com/lab",
+  "images_not_read": "images/image1.png"
+ },
+ "method": "plain",
+ "notes": "[A] the exact markup of Google's html export is reproduced by hand (no lab html export was made); Google Docs' html download is a zip, which a source adapter unpacks.",
+ "twin": "input-2.html"
+}

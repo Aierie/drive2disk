@@ -1,0 +1,4 @@
+# plaintext@2+_text@1
+Invoice	Supplier	Amount
+INV-481699	Café Lumière SARL UTF16LE-MARK	5,560.69
+INV-481700	København ApS	1,000.00

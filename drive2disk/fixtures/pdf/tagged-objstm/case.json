@@ -1,0 +1,16 @@
+{
+ "origin": "upload",
+ "source": "synthetic, written by make_input.py here (stdlib): a tagged PDF whose structure tree is in a Flate object stream with an xref stream, the layout Word and Acrobat write",
+ "markers": {
+  "text_layer": "OBJSTM-BODY-MARK invoice INV-OBJ-0002 total 1,234.56",
+  "image_alt_text": "Photo of a café receipt OBJSTM-ALT-MARK",
+  "image_alt_text.actual_text": "FORMULA-ACTUAL-MARK f(x) (total)"
+ },
+ "absent": [
+  "[ocr pass",
+  "/Alt",
+  "FEFF"
+ ],
+ "method": "text_layer",
+ "notes": "/Alt is a UTF-16BE hex string; /ActualText a literal string with \\( \\) and octal escapes."
+}

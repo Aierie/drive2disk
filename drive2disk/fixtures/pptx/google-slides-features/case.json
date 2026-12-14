@@ -1,0 +1,25 @@
+{
+ "origin": "gdrive-export",
+ "source": "Google Slides made by eval/native_fixtures.py slides_features (synthetic), exported by Drive files.export",
+ "markers": {
+  "slides": "Slide 1\nSLIDE-TITLE-MARK",
+  "slides.body": "SLIDE-BODY-MARK total 5,560.69",
+  "slides.third": "SLIDE3-MARK",
+  "tables_as_rows": "SLIDE-TABLE-MARK",
+  "notes": "Notes:\nNOTES-MARK 12,345.67",
+  "slide_order": "Slide 3\nSLIDE3-MARK"
+ },
+ "same_line": [
+  [
+   "SLIDE-TABLE-MARK",
+   "3,210.00"
+  ]
+ ],
+ "absent": [
+  "{",
+  "image.png",
+  "Google Shape"
+ ],
+ "method": "office",
+ "twin": "input-2.pptx"
+}

@@ -1,0 +1,10 @@
+# pdf@2+_ocr@1
+SLIDE-TITLE-MARK
+• SLIDE-BODY-MARK total 5,560.69
+
+                   Table slide
+Item                Amount
+
+SLIDE-TABLE-MARK    3,210.00
+
+SLIDE3-MARK

@@ -1,0 +1,35 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_rtf.py, hand-written in the shape Word and Google Docs write RTF (tables, info, header/footer, footnote, field, picture, \\u with \\uc fallbacks)",
+ "markers": {
+  "text": "BODY-MARK invoice INV-LAB-0001 total 5,560.69",
+  "text.field_result": "See the source: LINK-MARK",
+  "tables_as_rows": "TABLE-MARK-CELL\t2\t8,123.45",
+  "tables_as_rows.cell_paragraphs": "Freight CELL-PARA-MARK\t1\t120.00",
+  "characters": "Café crème €99.00 – CP-MARK “quoted” 30 days",
+  "characters.unicode": "Unicode Привет UNICODE-MARK",
+  "characters.hex_fallback": "Euro again € 1,234.50 HEXFALLBACK-MARK",
+  "header_footer": "Header:\nHEADER-MARK Harrowgate Tools Inc",
+  "header_footer.footer": "Footer:\nFOOTER-MARK confidential",
+  "header_footer.footnote": "Footnotes:\nFOOTNOTE-MARK"
+ },
+ "absent": [
+  "fonttbl",
+  "Times New Roman",
+  "Fixture Author",
+  "Fixture Writer",
+  "HYPERLINK",
+  "PICT-NOISE",
+  "89504e47",
+  "\\par",
+  "_GoBack",
+  "?99",
+  "€?",
+  "€"
+ ],
+ "lost": {
+  "pictures_not_read": "PICT-NOISE"
+ },
+ "method": "plain",
+ "notes": "plaintext@1 read .rtf as raw markup. [A] Google Docs' rtf download is not among the lab exports; this input follows Word's RTF shape."
+}

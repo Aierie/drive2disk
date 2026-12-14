@@ -1,0 +1,9 @@
+{
+ "origin": "upload",
+ "source": "the first 1,200 bytes of ../heic-photo/input.heic: a HEIC whose image data is cut off, so no decoder can read it",
+ "lost": {
+  "undecodable_image": "PHOTO-MARK"
+ },
+ "method": "none",
+ "notes": "Keeps the undecodable_image path tested on every machine, now that the HEVC decoder is present in the sync VM and here."
+}

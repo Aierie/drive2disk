@@ -1,0 +1,26 @@
+# ifc@1+_text@1
+IFC file
+Description: ViewDefinition [CoordinationView_V2.0]
+File name: riverside-library.ifc
+Saved: 2026-12-01T10:00:00
+Author: Noor Haddad
+Organisation: Haddad Études
+Preprocessor: synthetic
+Application: drive2disk fixture writer
+Schema: IFC4
+
+Objects
+Project: Riverside Library - Riverside Branch Library, phase 2
+Site: Riverside site - Lot 14 Quayside
+Building: Main building - Library block A
+Storey: Level 1 - Ground floor
+Space: 101 - Children's reading room
+Door: D-01 - Single swing - Fire door between stair and lobby
+Window: W-12 - Fixed light
+Wall: Wall - Stair core
+
+Properties
+Door D-01 / Pset_DoorCommon / FireRating: EI60
+Door D-01 / Pset_DoorCommon / AcousticRating: Rw 35 dB
+Door D-01 / Pset_DoorCommon / IsExternal: false
+Space 101 / Qto_SpaceBaseQuantities / NetFloorArea: 86.5

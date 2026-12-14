@@ -1,0 +1,35 @@
+# pdf@2+_ocr@1
+HEADER-MARK Harrowgate Tools Inc
+
+
+
+
+HEADING-MARK Lab invoice
+BODY-MARK invoice INV-LAB-0001 total 5,560.69
+
+See the source: LINK-MARK
+
+Item                        Qty                 Amount
+TABLE-MARK-CELL             2                   8,123.45
+Freight                     1                   120.00
+Picture follows.
+
+
+
+
+Footnote anchor here.1
+
+End of document.
+
+
+
+
+1
+    FOOTNOTE-MARK
+
+
+
+FOOTER-MARK confidential
+
+Alt text:
+IMAGE-ALT-MARK

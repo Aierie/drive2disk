@@ -1,0 +1,15 @@
+{
+ "origin": "upload",
+ "source": "made by a stdlib script (synthetic): gen_svg.py: a label converted to glyph outlines (paths), as some exporters write text",
+ "markers": {
+  "title_desc": "Outlined label"
+ },
+ "lost": {
+  "outlined_text": "OUTLINED-MARK"
+ },
+ "absent": [
+  "M10 80"
+ ],
+ "method": "plain",
+ "notes": "[A] Google Drawings and Slides may write text as outlines in svg; the lab Drawing had no text, so this is untested against a real export."
+}

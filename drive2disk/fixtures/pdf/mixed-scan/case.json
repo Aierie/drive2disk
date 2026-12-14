@@ -1,0 +1,20 @@
+{
+ "origin": "upload",
+ "source": "synthetic, written by make_input.py here (stdlib) around fixtures/image/scanned-invoice/input.jpg",
+ "markers": {
+  "text_layer": "MIXED-TEXT-MARK statement ST-MIX-0003 balance 4,321.00",
+  "text_layer.scan_stamp": "SCAN-STAMP-7",
+  "text_layer.short_page": "END-MARK",
+  "ocr_of_scanned_pages": "COR/819498",
+  "ocr_of_scanned_pages.total": "6,038.46"
+ },
+ "same_line": [
+  [
+   "TOTAL DUE",
+   "6,038.46"
+  ]
+ ],
+ "method": "mixed",
+ "golden": "skip: page 2's text comes from Tesseract, whose output depends on its version",
+ "notes": "page 1 text; page 2 a full-page scan with a short stamp in its text layer (OCRed, stamp kept); page 3 one short line beside a small image (text layer, not OCRed); page 4 blank (not OCRed: it renders blank). That pages 3 and 4 are not OCRed shows in stats ocr_pages 1, which the runner does not check."
+}

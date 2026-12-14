@@ -1,0 +1,13 @@
+Label,Value,Note,Extra
+amount,"5,560.69",,HIDDEN-COL-MARK
+currency,"$1,234.50",,
+date,15 Mar 2026,,
+percent,12.5%,,
+part1,"9,000.00",,
+part2,876.54,,
+FORMULA-MARK,"9,876.54",,
+cross-tab,"77,777.77",,
+MERGED-MARK,,,
+long,4417000012345678,,
+long-as-number,4417000012345680,,
+zero,007123,,

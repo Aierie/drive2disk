@@ -1,0 +1,11 @@
+{
+ "origin": "gdrive-export",
+ "source": "the lab's Google Drawing (no text) exported as svg by Drive files.export",
+ "markers": {},
+ "absent": [
+  "m0 0l960",
+  "clip-rule"
+ ],
+ "method": "plain",
+ "notes": "Google's svg of an empty drawing is one clip path and one rect: the text is empty, no path data indexed."
+}

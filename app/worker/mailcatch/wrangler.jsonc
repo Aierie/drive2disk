@@ -1,0 +1,12 @@
+// drive2disk-mailcatch: a test receiver for the alert proof (results/alerts-prod.md). It receives mail routed to it
+// by Email Routing and webhook deliveries at POST /hook, keeps them for one day, and shows them only to the holder of
+// READ_KEY. Secrets (wrangler secret put, never in this file): READ_KEY, HOOK_SECRET (the webhook's whsec_ value).
+{
+  "name": "drive2disk-mailcatch",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "BOX", "class_name": "Box" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Box"] }],
+  "observability": { "enabled": true }
+}

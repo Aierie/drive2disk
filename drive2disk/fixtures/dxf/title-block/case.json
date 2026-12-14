@@ -1,0 +1,18 @@
+{
+ "origin": "upload",
+ "source": "synthetic AutoCAD 2000 (AC1015) ASCII DXF written for this fixture: a title block with drawing number and revision attributes, plain and multi-line text, a dimension override, layers and a block; ANSI_1252 code page, CRLF line ends",
+ "markers": {
+  "attributes.drawing_no": "DRAWING_NO (Drawing number): A-201",
+  "attributes.rev": "REV (Revision): C",
+  "text.room": "[A-ANNO-TEXT] CHILDREN'S READING ROOM",
+  "text.special": "D-01 Fire door EI60, ⌀ 900",
+  "mtext.notes": "2. Floor finish to be confirmed by client; slab level +0.150 ° check étage.",
+  "layers.door": "Layer: A-DOOR",
+  "blocks.title": "Block: TITLE-BLOCK-A1",
+  "codepage.title": "Title: Riverside Library - Ground floor plan"
+ },
+ "lost": {
+  "geometry_not_read": "98765.4321"
+ },
+ "method": "plain"
+}
