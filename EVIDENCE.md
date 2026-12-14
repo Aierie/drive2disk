@@ -35,19 +35,21 @@ the deployed Worker with real Google Drive and fresh Archil sandboxes (Ubuntu 24
 | 17 | Revocation, End and sync keep their invariants under concurrency | 300/300 runs each for access, sync and the reader on the current code; bugs found in earlier passes listed per pass | `test/tear/*.tear.ts`, with planted bugs each model must catch | model | `results/tear.md`; `results/dev-routes-refactor.md` | 11–14 Dec | pass; 13 passes, each with the bugs it found |
 | 18 | Races against the deployed service | as listed per pass | `app/worker/test/deployed-races.mjs` against a fault-injecting deploy | deployed | `results/tear.md` | 11–13 Dec | pass for the passes listed; since 14 Dec the fault scenarios need a separate test Worker, not yet set up |
 | 19 | An OWASP review found nothing critical or high | 17 findings: 2 medium, 7 low, 8 info; 11 fixed, 1 partly fixed, 3 open (info), 2 accepted or left as is | a separate agent's read-only review against OWASP Top 10, API Top 10, ASVS, LLM Top 10 | code, local, a few unauthenticated requests to production | `results/owasp-review.md` | 13 Dec | open items listed there |
-| 20 | Test-only routes are not in the production Worker | 14 markers absent from the production bundle, present in the test build; every production route answers as before | `npm run check:bundle`; `test/surface.mjs` | local | `results/dev-routes-refactor.md` | 14 Dec | pass; **not deployed** |
+| 20 | Test-only routes are not in the production Worker | 14 markers absent from the production bundle, present in the test build; every production route answers as before; on production every test route answers 404 or issues nothing | `npm run check:bundle`; `test/surface.mjs`; requests to production | local, deployed | `results/dev-routes-refactor.md`; `results/production-check.md` | 14 Dec | pass |
 | 21 | Machines never hold the Google grant; Archil credentials expire after 3 days | by design; checked in the model and end to end with shortened lives | `access.tear.ts`; `deployed-races.mjs` | model, deployed | `results/tear.md` step 4 | 12 Dec | pass for shortened lives; **a real 3-day expiry was not run** |
+| 22 | This repository, deployed as it is, does what it set out to do | folder ready 16 s after Add; mounted in 10.7 s; search 0.6 s over 2,041 files incl. OCR; note across machines 10.1 s; End cuts one machine, the other keeps writing; journey 678 true, 0 false, 11/11 promises; webhook delivered and verified | `demo/make/record-machines.py`, `test/e2e/journey.py`, the alerts test | deployed (build `14afce6`) | `results/production-check.md` | 14 Dec | pass; a fresh deploy to a new account is untested |
 
 ## Not verified
 
 | # | Item | Status |
 |---|---|---|
-| 22 | A real 3-day expiry (only shortened lives were run end to end) | [not verified] |
-| 23 | Disconnecting Google on a deployed service (it ends every grant of the OAuth client) | model only |
-| 24 | Two people saving the same file at once; search over a large space | [not verified] |
-| 25 | Linux other than Ubuntu 24.04; macOS | not supported or not tested |
-| 26 | Write-back from a space to Drive (beta, off unless `DS_BETA_WRITEBACK=1`) | local tests only; the live path is untested (`results/writeback-beta.md`) |
-| 27 | The test-build split (row 20) on the deployed service | not deployed (`results/dev-routes-refactor.md`) |
+| 23 | A real 3-day expiry (only shortened lives were run end to end) | [not verified] |
+| 24 | Disconnecting Google on a deployed service (it ends every grant of the OAuth client) | model only |
+| 25 | Two people saving the same file at once; search over a large space | [not verified] |
+| 26 | Linux other than Ubuntu 24.04; macOS | not supported or not tested |
+| 27 | Write-back from a space to Drive (beta, off unless `DS_BETA_WRITEBACK=1`) | local tests only; the live path is untested (`results/writeback-beta.md`) |
+| 28 | A fresh deployment of this repository to a new account (new Google client, Archil key, KV namespace) | [not verified]; it was deployed over the existing Worker (`results/production-check.md`) |
+| 29 | Browser QA, pairing and `/me` on build `14afce6` | ran on the previous build only (`results/qa-e2e.md`) |
 
 `SPEC.md` ("Not verified") and each write-up's own "Not tested" section have the full lists.
 

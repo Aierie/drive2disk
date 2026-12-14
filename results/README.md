@@ -7,7 +7,8 @@ checked, what failed, and what was not tested. Only pages that the code, `SPEC.m
 | Page | Subject |
 |---|---|
 | `tear.md` | The model-test passes (1–13): each bug found, its root cause, the fix and the re-check. Start here. |
-| `dev-routes-refactor.md` | Splitting the production Worker from the test build (14 Dec, not deployed). |
+| `production-check.md` | This repository deployed to production and checked end to end (14 Dec). |
+| `dev-routes-refactor.md` | Splitting the production Worker from the test build (14 Dec). |
 | `qa-e2e.md` | The person's and the admin's flows, by browser, on the deployed service. |
 | `journey.md` | Whether what the product prints to people is true when they read it. |
 | `access.md`, `enrol-codes.md`, `pairing.md`, `connect-waits.md`, `reboot-remount.md` | Access: tokens, grants by identity, pairing, the waiting connect command, remounting after a restart. |

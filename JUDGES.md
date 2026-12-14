@@ -83,8 +83,9 @@ Archil sandboxes, and `demo/make/` re-records the video.
 
 Production imports none of it. `npm run check:bundle` builds both and checks that 14 markers of the test build are
 absent from the production bundle. The two route lists are generated separately: `docs/reference/http-routes.md` and
-`docs/reference/dev-routes.md`. This split was made on 14 Dec and has not been deployed
-([`results/dev-routes-refactor.md`](results/dev-routes-refactor.md)).
+`docs/reference/dev-routes.md`. This split was made on 14 Dec ([`results/dev-routes-refactor.md`](results/dev-routes-refactor.md)).
+This repository's first commit was then deployed to production and checked end to end there
+([`results/production-check.md`](results/production-check.md)).
 
 ## Not verified
 

@@ -2,7 +2,7 @@
 
 Branch `dev-routes-refactor`. Asked: take the development-only routes out of the production Worker and give what tests,
 demos and QA need through injection, so the submitted code is modular and tidy. The reviewer wrote the plan from the code
-before anything changed. Nothing was deployed. Tags: [ran-local] run on this machine for this page, [ran-model] the
+before anything changed. Deployed afterwards (see "Not tested"). Tags: [ran-local] run on this machine for this page, [ran-model] the
 Tear model tests, [untested] not run.
 
 ## What changed
@@ -70,12 +70,10 @@ the `simpler` worktree at `4fc60f1`, which contains `drivesearch-e2e` up to the 
 
 ## Not tested
 
-- **A deploy.** Nothing here ran on Cloudflare. The base class of the live object changes from the harness class to
-  `DurableObject`; storage, the class name, the binding and the migration are unchanged, so it should load its data as
-  before [untested]. The spike's tables stay in storage, unread.
-- **Production deploys come from the `simpler` branch**, which adds a second object (`SVC`) and `/v2` routes. This
-  branch does not have them: deploying it as is would drop that binding. Merge into `simpler` first if it is to be
-  deployed.
+- **The deploy** (after this page was first written): the code was deployed to production on 14 Dec, replacing the
+  `simpler` branch's deployment and deleting its second object at the owner's request. The object loaded its data under
+  the new base class: 10 folders ready before and after, the same keys, Google still connected [ran-deployed]. See
+  `results/production-check.md`.
 - **State the spike scheduler or test flags left in production** (`app:config`, `ds:testflags:*`) is now ignored. I did
   not read production to see whether any is set [untested].
 - **The race tests against a deployed test build** (`deployed-races.mjs` fault scenarios) need a separate test Worker,
