@@ -123,7 +123,9 @@ https://drive2disk.example.workers.dev/me?pair=K7QX-2M4P&f=…
    from. **Only approve a machine you just started yourself.** If any of these is not what you expect, close the page.
 3. Untick folders the machine should not have.
 4. Choose how long it stays connected:
-   - **Keep this machine connected** ticked: it renews itself until you or the admin end it. Use this for your own
+   - **Keep this machine connected** ticked: it stays connected until you or the admin end it. Its access is renewed every 3 days: by itself, or,
+     while a space it writes to is mounted, when you run `sudo drive2disk reconnect` (`drive2disk status` says
+     which and when). Use this for your own
      computer.
    - Unticked (the default): **one session of at most 24 hours**, never renewed. Then it must be paired again.
 5. Press **Approve K7QX-2M4P**. The card changes to "Approved".

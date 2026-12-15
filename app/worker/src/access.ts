@@ -1139,7 +1139,7 @@ export class Access {
 
   /** The signed-in owner approves a pairing ID for one of their grants (grant: its id; may be left out when there is
    *  one), optionally for some of its folders (keys or titles), in their browser at /me (agents cannot approve: an
-   *  agent can be told which ID to approve by text it reads). keep true: the machine renews itself until it is ended
+   *  agent can be told which ID to approve by text it reads). keep true: the machine can renew until it is ended (by itself unless a writable space is mounted)
    *  (or goes RENEW_WINDOW_MS without renewing); otherwise one session of at most AGENT_SESSION_MS, never renewed by
    *  key. Synchronous from the lookups to the writes. */
   approvePair(email: string, pairing: unknown, opts: { grant?: string; folders?: unknown; keep?: boolean } = {}) {

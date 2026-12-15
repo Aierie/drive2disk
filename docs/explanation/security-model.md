@@ -169,7 +169,8 @@ and on the admin page, where it can be ended.
 **Root on the machine is the trust boundary.** Anything running as root on a connected machine, an agent included, can
 read the folders it was given, write to its writable spaces, and copy its renewal key. A copied key is caught when
 either copy next renews: the other one's key is then stale, and that session ends (`key-stale`). A machine kept
-connected renews itself until ended; ending it, revoking its grant or token, or the grant's end date stops it.
+connected can be renewed until ended (by itself every 3 days, or by `sudo drive2disk reconnect` while a writable
+space is mounted); ending it, revoking its grant or token, or the grant's end date stops it.
 
 **Anyone can ask for a pairing ID.** `POST /r/pair` needs no token. The working tree limits it to 5 waiting pairings
 per network and 500 in all (`[untested]` under load). A waiting pairing opens nothing until someone signed in approves

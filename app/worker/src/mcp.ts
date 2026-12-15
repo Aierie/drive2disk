@@ -348,7 +348,7 @@ function setupText(base: string, email: string, gs: Grant[], envs: EnvToken[]): 
     `2. Call connect_this_machine with pairing set to that ID: it gives you a link for the person to open and approve in their own browser (you cannot approve it). Pass folders to tick some of: ${gs.flatMap((g) => g.folders.map((f) => f.title)).join(", ")}.`,
     `3. Once they approve it, the machine connects by itself within a few seconds, and the folders appear under ~/drive (\`drive2disk status\`, \`drive2disk search <words>\`). Nothing needs to be run again. If the machine was restarted meanwhile, run the same command again within 15 minutes of the approval.`,
     "",
-    `On the approval page the person chooses whether the machine stays connected: ticked, it renews itself until they or the admin end it; unticked (the default), one session of at most 24 hours.`,
+    `On the approval page the person chooses whether the machine stays connected: ticked, it stays connected until they or the admin end it, renewed every 3 days (by itself, unless a space it writes to is mounted: then by running sudo drive2disk reconnect); unticked (the default), one session of at most 24 hours.`,
     `For machines that must connect with nobody there (setup scripts, scheduled jobs), the person can instead create an environment token at ${base}/me and put it in the environment's settings themselves: a Claude Code cloud network secret for host ${host} (header Authorization, prefix Bearer), or an Amp orb's DRIVE2DISK_TOKEN. The same command then connects without pairing.`,
     live.length ? `Environment tokens already made: ${live.map((e) => `"${e.name}" (${e.machines.length} machine${e.machines.length === 1 ? "" : "s"})`).join(", ")}.` : "",
     "Never ask the person to paste a token into the chat.",
@@ -365,7 +365,7 @@ function approveLinkText(base: string, id: string, folders: unknown): string {
     `   ${link}`,
     "",
     `The page shows pairing ${id}, the machine's name and the network it asked from, so they can check it is the machine they expect. They choose the folders${fs.length ? ` (${fs.join(", ")} are ticked to start with)` : ""} and whether the machine stays connected:`,
-    `- "Keep this machine connected" ticked: it renews itself until they or the admin end it (on their drive2disk page or the admin page).`,
+    `- "Keep this machine connected" ticked: it stays connected until they or the admin end it, renewed every 3 days (by itself, unless a space it writes to is mounted: then by running sudo drive2disk reconnect); they end it on their drive2disk page or the admin page).`,
     `- Unticked (the default): one session of at most 24 hours, then pair again.`,
     `Once they approve it, the machine connects by itself within a few seconds: check with \`ls ~/drive\` or \`drive2disk status\`. Only if it does not (the machine was restarted), run the same command again within 15 minutes of the approval: curl -fsSL ${base}/get | sh`,
   ].join("\n");

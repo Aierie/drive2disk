@@ -92,7 +92,7 @@ function approveCard(gs: Grant[], p: { info?: PairInfo; error?: string; f: strin
     return `<form data-pair="${esc(g.id)}" class="approve-form"><input type="hidden" name="pairing" value="${esc(i.pairing)}">
 ${gs.length > 1 ? `<p class="field-l">With ${esc(g.name)}</p>` : `<p class="field-l">Folders it may use</p>`}
 <div>${g.folders.map((f) => folderChk(f, ticked(f.key, f.title))).join("")}</div>
-${keepOpt("Until you or an admin end it. Unticked, it disconnects within 24 hours and must be paired again.")}
+${keepOpt("Until you or an admin end it, renewed every 3 days (by itself, unless a space it writes to is mounted: then by running sudo drive2disk reconnect). Unticked, it disconnects within 24 hours and must be paired again.")}
 <div class="row"><button class="primary">Approve ${esc(i.pairing)}</button></div></form>`;
   }).join("");
   return `<section id="approve" class="panel approve"><div class="panel-b"><h2>Approve this machine?</h2>
@@ -160,7 +160,7 @@ for (const f of document.querySelectorAll("form[data-pair]")) f.onsubmit = async
   e.preventDefault();
   const folders = [...f.querySelectorAll("input[name=f]:checked")].map((x) => x.value);
   try { const r = await post("/me/api/pair", { grant: f.dataset.pair, pairing: f.pairing.value, folders, keep: f.keep.checked });
-    const msg = 'Approved ' + r.pairing + ' for "' + (r.machine || "unnamed") + '" (' + r.folders.join(", ") + (r.renews ? "; it renews itself until you or the admin end it" : "; one session of at most " + r.session_hours + " hours") + "). It connects by itself in a few seconds; if it was restarted, run the command on it again before " + r.collect_by.replace("T", " ").slice(0, 16) + " UTC.";
+    const msg = 'Approved ' + r.pairing + ' for "' + (r.machine || "unnamed") + '" (' + r.folders.join(", ") + (r.renews ? "; it stays connected until you or the admin end it, renewed every 3 days: by itself, or by running sudo drive2disk reconnect while a space it writes to is mounted" : "; one session of at most " + r.session_hours + " hours") + "). It connects by itself in a few seconds; if it was restarted, run the command on it again before " + r.collect_by.replace("T", " ").slice(0, 16) + " UTC.";
     const card = document.getElementById("approve"); card.innerHTML = '<div class="panel-b"><h2>Approved</h2><p class="ok"></p></div>'; card.querySelector("p").textContent = msg; history.replaceState(null, "", "/me"); }
   catch (err) { say(err.message); }
 };
