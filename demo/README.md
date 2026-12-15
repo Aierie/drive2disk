@@ -1,6 +1,7 @@
 # drive2disk: the demo videos
 
-- **The pitch video (2 min 26 s, voiceover):** [`drive2disk-voiceover.mp4`](drive2disk-voiceover.mp4). The owner's
+- **The pitch video (2 min 26 s, voiceover):** [on YouTube](https://youtu.be/a3tipVJNtKU), or the file
+  [`drive2disk-voiceover.mp4`](drive2disk-voiceover.mp4). The owner's
   voiceover over drawn scenes and replays of recorded sessions. It is described first, below, with notes on what in it
   is staged or not measured.
 - **The measured run (2 min 23 s, captions):** [`drive2disk-demo.mp4`](drive2disk-demo.mp4). One live take, with the
