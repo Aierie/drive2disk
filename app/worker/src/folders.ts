@@ -31,6 +31,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "dri
 runpy.run_module("drive2disk", run_name="__main__")
 `;
 
+/** The version of everything pushCode copies into a store (the pyz, AGENT.md, the launcher): a change to any of them
+ *  reaches idle folders. Keyed on the pyz alone, a change to AGENT.md alone never did (found 15 Dec 2026). */
+let codeShaMemo: Promise<string> | undefined;
+export function codeSha16(): Promise<string> {
+  return codeShaMemo ??= (async () => {
+    const bytes = new TextEncoder().encode(`${await pyzSha16()}\n${AGENT_MD}\n${LAUNCHER}`);
+    const h = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return [...h].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+  })();
+}
+
 const TOP = "spike-d/";
 export const STORE_ROOT = `${TOP}store`;
 export const storeOf = (key: string) => `${STORE_ROOT}/${key}`;
@@ -577,7 +588,7 @@ export class Folders {
       this.set(key, { state: "ready", phase: null, last_ok_at: doneAt, mirrored_at: doneAt, verified_at: clean ? startedAt : r1.verified_at, last_check_at: doneAt, done_seq: seq, wanted: 0,
         gate: JSON.stringify(gate), summary: JSON.stringify(summary), last_error: null, lease_until: 0, errors: 0, fail_since: null, next_try: 0,
         ...(r1.first_ready_at ? {} : { first_ready_at: doneAt, first_ready_ms: Date.now() - Date.parse(r1.created_at) }) });
-      this.h.kvSet(`ds:code:${key}`, await pyzSha16());   // extract.sh put this build's code in the store; the mirror carried it
+      this.h.kvSet(`ds:code:${key}`, await codeSha16());   // extract.sh put this build's code in the store; the mirror carried it
     } catch (e) {
       if (e instanceof Cancelled) return;
       const msg = redactUrls(e instanceof Error ? e.message : String(e)).slice(0, 400);
@@ -807,7 +818,7 @@ export class Folders {
    *  drivesearch.py, until 13 Dec 2026). Each file is replaced whole; a search that loses the race fails and the
    *  reader says ABSENCE NOT ESTABLISHED for that folder. */
   private async pushCode(rec: TickRecord) {
-    const sha = await pyzSha16();
+    const sha = await codeSha16();
     for (const r0 of this.syncRows()) {
       // Read again per folder (the PUTs before it await): a sync started meanwhile runs and publishes this code itself.
       const r = this.row(r0.key);
