@@ -91,7 +91,7 @@ An agent's transcript is everything it ran and read. Assume it is kept and may b
 |---|---|---|---|
 | **End one machine** (admin page) | Ends that machine's session line for good; deletes its Archil credentials; its key can never renew it. The token keeps working for others. | Reply 0.1–0.2 s with 0 credentials left; writable space replaced by a notice 9.5–10.5 s after; another machine on the token still writing 10.0–10.7 s after | `results/tear.md`, P12 |
 | | Reads of a read-only folder stop | 16–21 s (rclone over S3) | `results/pairing.md` |
-| **Revoke a token or grant** | Every machine of it loses access; it can never connect again | Revoked 0.7 s after the click; reads stopped 0.1–44 s after | R5, in [`RUNBOOKS.md`](../app/worker/RUNBOOKS.md) |
+| **Revoke a token or grant** | Every machine of it loses access; it can never connect again | Revoked 0.7 s after the click; reads stopped 0.1–44 s after | R5, in [`RUNBOOKS.md`](../../app/worker/RUNBOOKS.md) |
 | **Remove a folder** | Every token loses it; machines keep their other folders | Removed in 3 s | A8, in `RUNBOOKS.md` |
 | **Replace the admin token** | The old one is refused, and every machine connected with it loses its folders | 3.1 s | A10, in `RUNBOOKS.md` |
 | **A machine's key copied and used elsewhere** | The service sees two renewals of one line and ends both | The original machine's space cut 11.0–11.5 s after the copy renewed | `results/tear.md`, P16 |
@@ -118,12 +118,12 @@ cut turned off, writes stopped 0.5–2.5 s before Archil's expiry (M2) (`results
 
 - **Model-based race tests** (`app/worker/test/tear/`) drive the access rules through interleavings of connects,
   renewals, revokes, Ends, pairings and lost answers, and check invariants such as "no credential outside what was
-  approved". Planted bugs are used to check that the invariants catch them ([`results/tear.md`](../results/tear.md),
-  [`results/pairing.md`](../results/pairing.md)).
+  approved". Planted bugs are used to check that the invariants catch them ([`results/tear.md`](../../results/tear.md),
+  [`results/pairing.md`](../../results/pairing.md)).
 - **One rule decides whether a credential may exist**, and only one process deletes at Archil; every action changes
-  rows and asks it to act ([`results/tear.md`](../results/tear.md), "What makes this class of bug impossible now").
+  rows and asks it to act ([`results/tear.md`](../../results/tear.md), "What makes this class of bug impossible now").
 - **On production**, the lines shown to people were checked against what was true at that moment: 730 lines, 0 false,
-  in the last run (`results/tear.md`, pass 10; [`results/journey.md`](../results/journey.md)).
+  in the last run (`results/tear.md`, pass 10; [`results/journey.md`](../../results/journey.md)).
 
 ---
 
@@ -187,9 +187,9 @@ spaces over rclone admit only the person.
 service from then on, even if a copy of it was kept (OWASP D2D-04).
 
 **Disconnect Google ends every grant of the OAuth client** for that Google account, not only drive2disk's folders
-(gap 46 in [`results/gaps.md`](../results/gaps.md)). `[untested]` on the deployed service.
+(gap 46 in [`results/gaps.md`](../../results/gaps.md)). `[untested]` on the deployed service.
 
-**Google projects in Testing** end the consent after 7 days ([`SETUP-google.md`](../app/worker/SETUP-google.md)).
+**Google projects in Testing** end the consent after 7 days ([`SETUP-google.md`](../../app/worker/SETUP-google.md)).
 
 **Tested on Ubuntu 24.04 only.** Other distributions and macOS are not supported or not tested.
 

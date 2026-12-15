@@ -1,13 +1,16 @@
-# drive2disk: architecture as built
+# drive2disk: architecture review
 
-A reviewer's write-up of the code on `drivesearch-e2e` (same as `main`), written from reading the source. Nothing
-was run, deployed or called.
+A reviewer's write-up of the code on `drivesearch-e2e` (same as `main`; branch names refer to the development
+repository), written from reading the source. Nothing was run, deployed or called.
 
 **Since this review (14 Dec 2026):** `src/index.ts` was split. The service is `src/service.ts`; the production entry
 `src/index.ts` composes it with nothing; a test build `src/dev/index.ts` adds fault injection, demo seeding, QA sign-in
 and the evaluation routes by injection. The spike's routes, harness, scheduler and OneDrive/Picker tests are deleted.
-Section 6 and likely defect 7 describe the code before that; line numbers in `src/index.ts` refer to it too. `SPEC.md` is the behaviour contract; this document says how the code delivers it, where
-the complexity sits, and what looks fragile.
+Section 6 and likely defect 7 describe the code before that. Every `file:line` reference on this page is to the code
+before that split: use it to find the function, then search for it in the current tree.
+
+`SPEC.md` is the behaviour contract; this document says how the code delivers it, where the complexity sits, and
+what looks fragile. For a shorter description of the parts, see [How it works](how-it-works.md).
 
 Path shorthand: `src/` is `app/worker/src/`, `reader/` is `app/worker/reader/`, `test/` is
 `app/worker/test/`, `ds/` is `drive2disk/`. Claims marked *(inferred)* are my reasoning, not something the code
