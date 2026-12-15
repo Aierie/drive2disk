@@ -82,10 +82,10 @@ Every way of taking access back is one synchronous change of rows. The service t
     *Checked by:* `access.tear.ts` `no-access-after-revoke`, `no-connect-after-revoke-replied`; journey "Revoke: …".
 4.3 **Remove a folder or delete a space.** Every token and machine loses it. A machine keeps its other folders.
     *Checked by:* `access.tear.ts` `no-removed-folder-in-reply`; journey "Remove folder: …", "Delete space: …".
-4.4 **Timing.** Reads stop on every machine within about a minute. Writes to a space stop within seconds. Measured:
+4.4 **Timing.** Reads stop on every machine within about a minute (measured 16–31 s, `results/pairing.md`, `results/qa-e2e.md`). Writes to a space stop within seconds. Measured:
     Archil's native client refuses writes within about 1 s. With rclone, a save made in the first seconds can still
     reach the space. *Checked by:* journey (+2/15/60/90 s samples, `measures.json`).
-4.5 **The guard** notices within about 15 s (measured 13.9 s) and replaces each writable space with a notice
+4.5 **The guard** notices within about 15 s (measured 10.5 s in P12, `results/tear.md`; 12.4 s on 15 Dec, `results/factcheck-qa.md`) and replaces each writable space with a notice
     file of the same name, so nothing keeps saving into a space the person lost. With rclone, uploads that were not
     confirmed are copied to `~/drive-unsaved`. *Checked by:* `reader.tear.ts` `guard-cuts`, `cut-is-lasting`;
     `reader-cut.py` (cut, rescue); journey "End: a writable space is cut first".

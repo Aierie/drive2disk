@@ -90,7 +90,7 @@ An agent's transcript is everything it ran and read. Assume it is kept and may b
 | Action | What it does | Measured | Source |
 |---|---|---|---|
 | **End one machine** (admin page) | Ends that machine's session line for good; deletes its Archil credentials; its key can never renew it. The token keeps working for others. | Reply 0.1–0.2 s with 0 credentials left; writable space replaced by a notice 9.5–10.5 s after; another machine on the token still writing 10.0–10.7 s after | `results/tear.md`, P12 |
-| | Reads of a read-only folder stop | 16–21 s (rclone over S3) | `results/pairing.md` |
+| | Reads of a read-only folder stop | 16–31 s (rclone over S3) | `results/pairing.md`; `results/tear.md` (QA run 12) |
 | **Revoke a token or grant** | Every machine of it loses access; it can never connect again | Revoked 0.7 s after the click; reads stopped 0.1–44 s after | R5, in [`RUNBOOKS.md`](../../app/worker/RUNBOOKS.md) |
 | **Remove a folder** | Every token loses it; machines keep their other folders | Removed in 3 s | A8, in `RUNBOOKS.md` |
 | **Replace the admin token** | The old one is refused, and every machine connected with it loses its folders | 3.1 s | A10, in `RUNBOOKS.md` |
@@ -122,7 +122,7 @@ cut turned off, writes stopped 0.5–2.5 s before Archil's expiry (M2) (`results
   [`results/pairing.md`](../../results/pairing.md)).
 - **One rule decides whether a credential may exist**, and only one process deletes at Archil; every action changes
   rows and asks it to act ([`results/tear.md`](../../results/tear.md), "What makes this class of bug impossible now").
-- **On production**, the lines shown to people were checked against what was true at that moment: 730 lines, 0 false,
+- **On production**, the lines shown to people were checked against what was true at that moment: 730 lines, 0 false (run 5, 12 Dec; 678 of 678 true on build `14afce6`, 14 Dec),
   in the last run (`results/tear.md`, pass 10; [`results/journey.md`](../../results/journey.md)).
 
 ---
@@ -172,8 +172,8 @@ either copy next renews: the other one's key is then stale, and that session end
 connected can be renewed until ended (by itself every 3 days, or by `sudo drive2disk reconnect` while a writable
 space is mounted); ending it, revoking its grant or token, or the grant's end date stops it.
 
-**Anyone can ask for a pairing ID.** `POST /r/pair` needs no token. The working tree limits it to 5 waiting pairings
-per network and 500 in all (`[untested]` under load). A waiting pairing opens nothing until someone signed in approves
+**Anyone can ask for a pairing ID.** `POST /r/pair` needs no token. The code limits it to 5 waiting pairings
+per source address (an IPv4 address or IPv6 /64), 20 per network around it (IPv4 /24, IPv6 /48) and 10,000 in all (`[untested]` under load). A waiting pairing opens nothing until someone signed in approves
 it.
 
 **After a restart, nothing restarts the guard by itself.** Until root runs `drive2disk` (or the one command) again,

@@ -42,7 +42,7 @@ with sudo [ran-deployed]:
 | `drive2disk search 897074` | 0.6 s: the invoice that exists only as a phone photo (OCR) and the bank statement line that paid it; 2,042 files searched |
 | The command on the workstation | mounted in 42.1 s (most of it installing packages on the new sandbox) |
 | A note written on the laptop into `team-notes` | read on the workstation 10.1 s later |
-| The admin ends the laptop | its `team-notes` became a notice ("the admin ended this machine's access") within 22 s of the End scene; a write there failed. The workstation, on the same token, kept writing. |
+| The admin ends the laptop | its `team-notes` became a notice ("the admin ended this machine's access") within 22 s of the start of the End scene, a wait that began before the click (the 15 Dec re-run measured 12.4 s from the click, `results/factcheck-qa.md`); a write there failed. The workstation, on the same token, kept writing. |
 
 The run cleaned up: the note removed, both sandboxes deleted, the token revoked.
 

@@ -24,7 +24,8 @@ The project set out to check two things:
   (`text/`), and a manifest that says how the text was obtained and lists every Drive item that could not be read,
   with the reason.
 - Sync about once a minute: the service reads Drive's change feed and copies only the folders a change touched.
-  Every search and status says "in sync with Drive as of &lt;time&gt;".
+  `drive2disk status` and each Drive folder's search results say "in sync with Drive as of &lt;time&gt;" (not `--json`
+  output, and not spaces, which have no Drive behind them).
 - Shared **spaces**: writable folders that live only on an Archil disk, with no Drive behind them, for notes a team or
   a set of agents share.
 - One command (`curl -fsSL https://drive2disk.example.workers.dev/get | sh`) that mounts the folders under `~/drive`
@@ -40,7 +41,7 @@ On 36 finance tasks over one synthetic corpus, with the same model and prompt on
 |---|---|---|---|
 | What the agent works with | Plain folders, plus the text of every file: PDFs, scans and photos (OCR) | An API: one call per search or file read | Raw files. A scan or photo carries no text |
 | Result on 36 finance tasks | 36/36, median 50 s, 114k token equivalents per task | 36/36, median 57.5 s, 212k token equivalents per task | not measured |
-| How fresh, and how you know | Synced every minute; every folder and every search says "in sync with Drive as of …" | Live | When the user last synced |
+| How fresh, and how you know | Synced every minute; status and search results say "in sync with Drive as of …" for each Drive folder | Live | When the user last synced |
 | Items that cannot be read | Status accounts for every Drive item; anything skipped is listed with its reason | n/a | Same-name files, Forms and Sites skipped with exit 0 and no error (gaps 11, 27 in [`results/gaps.md`](../../results/gaps.md)) |
 | What sits on the machine | That session's Archil credentials, expiring after 3 days, and a key to renew them. No Google grant; the program keeps no copy of the token | not examined | A Google OAuth token in the rclone config |
 | Taking one machine's access back | End it on the admin page: its Archil credentials are deleted at once, and within about 15 s each writable space on it is replaced by a notice saying why. The other machines keep working | not examined | Revoking at Google ends every grant of the app at once (gap 46) |
@@ -61,12 +62,12 @@ Other measured figures, from the same write-ups and the demo:
 | A Drive edit becoming searchable, with auto-sync alone | 26–56 s | same, section 1 |
 | Recall | 412 of 412 invoices found by number and by total, poor scans included | same, section 3 |
 | Search on the disk | 70–240 ms from an exec VM; 554 ms over 2,041 files from a mounted machine | same; [the demo](../../demo/README.md) |
-| Ending one machine | Machine cut 10.5 s after End on production (P12); 14.3 s in the demo; the other machine wrote 14.6 s after | [`results/tear.md`](../../results/tear.md) |
-| Access design | Nine rounds of adversarial review; a model checker over the access ledger (thousands of randomized runs per round, with planted bugs it must catch); races against the deployed service; end-to-end runs on fresh Archil sandboxes | `results/tear.md` |
+| Ending one machine | Machine cut 10.5 s after End on production (P12), and the other machine wrote 10.7 s after; 14.3 s in the demo; 12.4 s on 15 Dec | [`results/tear.md`](../../results/tear.md), [`results/factcheck-qa.md`](../../results/factcheck-qa.md) |
+| Access design | 13 passes of adversarial review; a model checker over the access ledger (100–300 randomized runs per model per pass, thousands of steps each, with planted bugs it must catch); races against the deployed service; end-to-end runs on fresh Archil sandboxes | `results/tear.md` |
 
 ## What it is not
 
-- **Not two-way sync.** Drive is read-only by design: nothing is written back to Drive. Spaces are separate folders
+- **Not two-way sync** (apart from a write-back beta, below). Drive is read-only by design: nothing is written back to Drive. Spaces are separate folders
   on the disk. (A write-back beta exists behind `DS_BETA_WRITEBACK`: the committed configuration turns the switch on, and nothing
   is copied until the admin turns it on for a space. Its live path is untested,
   [`results/writeback-beta.md`](../../results/writeback-beta.md).)

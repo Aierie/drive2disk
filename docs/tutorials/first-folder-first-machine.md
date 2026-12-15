@@ -151,7 +151,7 @@ ended:` and says why. `drive2disk status` says:
 ACCESS ENDED: the admin ended this machine's access (the token itself may still work). If you should still have access, run the one command from the admin page again.
 ```
 
-Within about 20 s, reads of the Drive folder fail too ("Permission denied" or "Input/output error"). Only this machine was ended: the token still works, and
+Within about half a minute, reads of the Drive folder fail too ("Permission denied" or "Input/output error"). Only this machine was ended: the token still works, and
 any other machine connected with it keeps its access.
 
 ## 10. Clean up

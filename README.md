@@ -17,7 +17,7 @@ It was built for Archil's holiday hackathon (December 2026).
 
 | To | Read |
 |---|---|
-| See it work | The demo video, [`demo/drive2disk-demo.mp4`](demo/drive2disk-demo.mp4) (2 min 23 s), and [its page](demo/README.md) |
+| See it work | The pitch video, [`demo/drive2disk-voiceover.mp4`](demo/drive2disk-voiceover.mp4) (2 min 26 s), and the measured run, [`demo/drive2disk-demo.mp4`](demo/drive2disk-demo.mp4) (2 min 23 s). [Their page](demo/README.md) notes what in the pitch video is staged or not measured |
 | Understand why and how | [Why drive2disk exists](docs/explanation/why-drive2disk.md), [How it works](docs/explanation/how-it-works.md), the [security model](docs/explanation/security-model.md) |
 | Check what is claimed | [`EVIDENCE.md`](EVIDENCE.md): each claim, how it was checked, where it ran, and its status, failures and untested items included. [`SPEC.md`](SPEC.md): the promised behaviour; each item names its check or is marked **[not verified]** |
 | Run the checks | [Run the checks](docs/how-to/run-the-checks.md); none of the first set needs credentials |

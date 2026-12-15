@@ -141,7 +141,7 @@ sequenceDiagram
 | End answers, with the machine's Archil credentials already deleted | 0.1–0.2 s, 0 credentials left | `results/tear.md`, P12 (several production runs) |
 | A writable space on the ended machine replaced by the notice | 9.5–10.5 s after End on production; 14.3 s in the demo | `results/tear.md` P12; [the demo](../../demo/README.md) |
 | The token's other machine still writing | 10.0–10.7 s after End | `results/tear.md` P12 |
-| Reads of a read-only folder stopping (rclone route) | 16–21 s after End | `results/pairing.md` |
+| Reads of a read-only folder stopping (rclone route) | 16–21 s after End; 31 s in QA run 12 | `results/pairing.md`; `results/tear.md` |
 | Archil cutting an open native mount after its user is deleted | 0.1–30.2 s | [`results/access.md`](../../results/access.md), A2 |
 
 Why the guard exists: with rclone, the machine keeps a short write-back cache, and rclone can report a save as done

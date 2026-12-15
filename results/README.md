@@ -8,6 +8,7 @@ are included.
 |---|---|
 | `tear.md` | The model-test passes (1–13): each bug found, its root cause, the fix and the re-check. Start here. |
 | `production-check.md` | This repository deployed to production and checked end to end (14 Dec). |
+| `factcheck-qa.md` | The docs' and the pitch video's claims checked, and the video's flows run on production, including an agent connecting a machine that the owner approves (15 Dec). |
 | `dev-routes-refactor.md` | Splitting the production Worker from the test build (14 Dec). |
 | `qa-e2e.md` | The person's and the admin's flows, by browser, on the deployed service. |
 | `journey.md` | Whether what the product prints to people is true when they read it. |
