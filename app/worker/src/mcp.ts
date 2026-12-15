@@ -365,7 +365,7 @@ function approveLinkText(base: string, id: string, folders: unknown): string {
     `   ${link}`,
     "",
     `The page shows pairing ${id}, the machine's name and the network it asked from, so they can check it is the machine they expect. They choose the folders${fs.length ? ` (${fs.join(", ")} are ticked to start with)` : ""} and whether the machine stays connected:`,
-    `- "Keep this machine connected" ticked: it stays connected until they or the admin end it, renewed every 3 days (by itself, unless a space it writes to is mounted: then by running sudo drive2disk reconnect); they end it on their drive2disk page or the admin page).`,
+    `- "Keep this machine connected" ticked: it stays connected until they or the admin end it, renewed every 3 days (by itself, unless a space it writes to is mounted: then by running sudo drive2disk reconnect); they end it on their drive2disk page or the admin page.`,
     `- Unticked (the default): one session of at most 24 hours, then pair again.`,
     `Once they approve it, the machine connects by itself within a few seconds: check with \`ls ~/drive\` or \`drive2disk status\`. Only if it does not (the machine was restarted), run the same command again within 15 minutes of the approval: curl -fsSL ${base}/get | sh`,
   ].join("\n");
