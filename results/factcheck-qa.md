@@ -160,9 +160,28 @@ sync model 300/300 (4,200 steps).
 | `find` on the same sandbox | `find ~/drive -maxdepth 2`: 4 entries; `find -L`: 17 |
 | `AGENT.md` reaching existing folders | before the fix: still the old text after the deploy. After it, from the first sync cycle: the new text |
 
-**Not tested**
+**In a real Claude Code session (15 Dec, 03:42–03:51 UTC)**
 
-- Claude Code itself loading the installed skill on a connected machine.
+The test ran in a fresh Claude Code cloud container, a different machine from the one that ran the checks above.
+
+1. It ran the one command with no token. The owner approved the pairing at `/me`, and the machine mounted Reports
+   and team-notes.
+2. It ran `drive2disk skill --install`, which wrote `/root/.claude/skills/drive2disk/SKILL.md`.
+3. It started a separate `claude -p` process from `/tmp`, told nothing about drive2disk except that "there are
+   company documents under ~/drive". The task: summarise the methodology of the 2026 Bank A lending review, say how
+   up to date the copy is, and list every file in Reports whose text mentions methodology.
+
+| Check | Result |
+|---|---|
+| The skill is listed when the process starts | yes, under skills and slash commands |
+| The skill is used | yes: its first tool call was `Skill drive2disk` |
+| What the agent did | `drive2disk status` and `~/drive/README.md` first, then `AGENT.md`, `drive2disk search methodology` and `grep -ril methodology text/`, then read the text of the files it cited |
+| Rules followed | It quoted freshness ("matched Google Drive as of 2026-12-15 03:46 UTC … no sync warnings"). It cited the file under `corpus/`. It marked which hits were OCR'd, Google Docs or a photo. It said which file it could not check: the audio file has no text, so it read its transcript. It noted on its own that the copy is dated 18 March while the sign-off asks for "the final PDF" |
+| Answer | correct: 13 of 20 files mention methodology, found the same way by search and by grep |
+| Failed reads | none |
+| The parent session's own skill list | `drive2disk` appeared during the session, after the install, with no restart |
+
+**Not tested**
 - The MCP instructions text as an MCP client shows it after the deploy (this session's connector keeps the
   instructions it had at connect).
 
