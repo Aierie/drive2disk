@@ -1,8 +1,8 @@
 # Results
 
 Write-ups of the test passes, copied from the development repository. Each page says what was asked, how it was
-checked, what failed, and what was not tested. Only pages that the code, `SPEC.md`, `docs/`, `EVIDENCE.md` or
-`JUDGES.md` cite are included.
+checked, what failed, and what was not tested. Only pages that the code, `SPEC.md`, `docs/` or `EVIDENCE.md` cite
+are included.
 
 | Page | Subject |
 |---|---|

@@ -1,7 +1,8 @@
 # Repository map
 
 drive2disk: Google Drive folders copied onto an Archil disk with their text extracted, mounted on Linux machines.
-Start with `README.md`; `JUDGES.md` has a reading path and `EVIDENCE.md` the checked claims.
+Start with `README.md` (it has a code tour); `EVIDENCE.md` has the checked claims and `docs/README.md` indexes the
+documentation.
 
 ## Layout
 
@@ -16,7 +17,7 @@ Start with `README.md`; `JUDGES.md` has a reading path and `EVIDENCE.md` the che
 | `app/worker/test/` | Unit tests (`*.test.ts`), model tests (`tear/`), local end-to-end scripts (`*-local.mjs`, `mcp/`), deployed end-to-end scripts (`e2e/`, `access-e2e.mjs`, `deployed-races.mjs`). |
 | `app/worker/RUNBOOKS.md` | Operating procedures: deploy, rotate secrets, incidents. |
 | `drive2disk/` | The pipeline run in an Archil exec VM: `drive2disk.py`, `handlers/`, `fixtures/`, `tests/`, `eval/`. |
-| `docs/` | User documentation; `docs/reference/` is generated. |
+| `docs/` | Documentation in four parts: `tutorials/`, `how-to/`, `reference/` (five pages generated, the rest by hand), `explanation/`. |
 | `results/` | Write-ups of test passes, cited by code comments, `SPEC.md` and `docs/`. |
 | `demo/` | The video and the scripts in `demo/make/` that recorded it. |
 
@@ -34,8 +35,9 @@ From `drive2disk`: `python3 -m unittest discover tests`.
 
 ## Generated files
 
-- `docs/reference/*.md` come from `app/worker/scripts/gen-docs.mjs` (`npm run docs`). The route tables come from
-  `src/routes.ts` (production) and `src/dev/routes.ts` (test build); `--check` fails if code and table differ.
+- `docs/reference/{cli,folder-tool,mcp-tools,http-routes,dev-routes}.md` come from `app/worker/scripts/gen-docs.mjs`
+  (`npm run docs`); the other reference pages are written by hand. The route tables come from `src/routes.ts`
+  (production) and `src/dev/routes.ts` (test build); `--check` fails if code and table differ.
 - `drive2disk/dist/drive2disk.pyz` is built by `npm run prebuild` and is not committed.
 
 ## Conventions

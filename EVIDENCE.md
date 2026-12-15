@@ -50,6 +50,7 @@ the deployed Worker with real Google Drive and fresh Archil sandboxes (Ubuntu 24
 | 27 | Write-back from a space to Drive (beta, off unless `DS_BETA_WRITEBACK=1`) | local tests only; the live path is untested (`results/writeback-beta.md`) |
 | 28 | A fresh deployment of this repository to a new account (new Google client, Archil key, KV namespace) | [not verified]; it was deployed over the existing Worker (`results/production-check.md`) |
 | 29 | Browser QA, pairing and `/me` on build `14afce6` | ran on the previous build only (`results/qa-e2e.md`) |
+| 30 | Google's app verification: the Google app is in Testing mode, so consent lasts 7 days; users beyond test users need Google's verification of a restricted scope | not done |
 
 `SPEC.md` ("Not verified") and each write-up's own "Not tested" section have the full lists.
 
