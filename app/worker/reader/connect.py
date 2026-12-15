@@ -694,7 +694,8 @@ def follow_or_leave(mine=None):
 
 
 def pending_message(pid, until=None):
-    left = f"; approve it within {max(1, int((until - time.time()) // 60))} minutes" if until and until > time.time() else ""
+    mins = int((until - time.time()) // 60) if until else 0
+    left = ("; approve it within " + (f"{mins} minutes" if mins > 1 else "a minute" if mins == 1 else "less than a minute")) if until and until > time.time() else ""
     out(f"""
   Pairing ID: {pid}   (this machine: {socket.gethostname()[:40]}{left})
 
