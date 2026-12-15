@@ -5,6 +5,7 @@
   drive2disk status                     is access still on, and how fresh is each folder
   sudo drive2disk reconnect             renew this machine's access with the keys it holds (no token needed)
   drive2disk folders                    the folders and where they are mounted
+  drive2disk skill [--install]          a guide for agents: print it, or add it for Claude Code (~/.claude/skills)
   drive2disk store                      where this home's state, logs and mount points are
   drive2disk guard                      (started by the one command) watch writable spaces; see cmd_guard
 
@@ -1418,7 +1419,100 @@ def cmd_reconnect(st):
     return subprocess.run([sys.executable, "-I", prog], env=env).returncode
 
 
+SKILL = """---
+name: drive2disk
+description: Work with the Google Drive folders and shared spaces mounted under ~/drive by drive2disk. Use when a task needs documents from ~/drive, or mentions drive2disk, its search, or a shared space.
+---
+
+# drive2disk: Drive folders as files under ~/drive
+
+`~/drive/<name>` is a link to a mounted folder. A **Drive folder** is a read-only copy of a Google Drive folder,
+synced by the service about once a minute, with the text of every file extracted (OCR included). A **shared space**
+is a plain writable folder with no Drive behind it, shared with other machines. `~/drive/README.md` describes this
+machine's set-up.
+
+## Start here
+
+- `drive2disk status`: whether access is on, which folders are mounted, which you may write, how fresh each Drive
+  folder is ("in sync with Drive as of <time>"), and which files were read by OCR, have no text, or were skipped.
+- `drive2disk search <words>`: every term in the same file, across all folders. `--any`, `--after`/`--before`
+  (the file's modified date), `--type pdf,jpg`, `--limit N`, `--json`. Each hit is labelled `exact`, `loose`
+  (punctuation and spacing ignored), `approx` (one character off, OCR text only: a lead, not a match) or `name`.
+- In a Drive folder, `AGENT.md` documents the layout and more commands, run from inside the folder:
+  `python3 drive2disk.py ls|show|search ...`.
+
+## Layout of a Drive folder
+
+- `corpus/<path>`: the files as copied from Drive. These are the evidence: cite them by this path.
+- `text/<path>.txt`: the extracted text of `corpus/<path>`. `grep -ri <word> ~/drive/<name>/text/` works.
+- Google Docs, Sheets and Slides appear as `.gdoc`, `.gsheet`, `.gslides`; their text comes from an export.
+- `manifest.jsonl`: one line per Drive item, with how its text was obtained or why it has none.
+
+## What works
+
+- `ls`, `cat`, `grep -r`, `head`, Python's file functions, anything that reads files.
+- `find -L ~/drive ...` or `find ~/drive/<name>/ ...`.
+- Saving notes, scripts and results in a shared space, for yourself later or for other machines (about 10 s).
+
+## What does not
+
+- `find ~/drive` without `-L` stops at the links and lists nothing below them.
+- `rg` is not installed on a fresh Ubuntu machine: use `grep -r`, or install ripgrep.
+- Writing in a Drive folder fails ("Read-only file system"). Nothing is ever written back to Google Drive. Keep
+  notes in a shared space or outside `~/drive`.
+- Audio and video are not transcribed. Google Forms, Sites and items with no export are not copied:
+  `drive2disk status` lists every skipped item with the reason.
+- Drive's per-file sharing is not copied: everyone given a folder sees all of it.
+
+## Rules
+
+1. **No match does not prove absence.** Exit code 3 ("ABSENCE NOT ESTABLISHED") means a folder is not completely
+   synced or extracted: say "not found yet". Even with exit 0, files read by OCR or with no text can hide a term;
+   list them with `python3 drive2disk.py ls --method ocr,mixed,none` in the folder.
+2. **OCR text can be wrong.** Before relying on a number from an `ocr` or `mixed` file, open the original in
+   `corpus/` and check it.
+3. **Say how fresh the answer is** when it matters: quote "in sync with Drive as of ..." from search or status.
+   A WARNING there means recent Drive changes may be missing.
+4. **Shared spaces:** if two machines save the same file, the last save wins; a file another machine added can take
+   a few seconds to appear; deleting a file deletes it for everyone.
+5. **On "Permission denied" or "Input/output error", run `drive2disk status` first.** If it says ACCESS ENDED, stop
+   and tell the person: only they or the admin can give access again. If access is still active, retry once: a
+   read right after a save to a space has failed once and then worked. Run `sudo drive2disk reconnect` only when
+   status says to.
+6. **Never ask for, print or copy a drive2disk token.** To connect another machine, the person approves a pairing
+   link in their own browser.
+
+Exit codes of search and status: 0 done; 1 wrong usage or never connected; 2 cannot run here; 3 absence not
+established; 4 nothing usable (access ended, nothing mounted).
+"""
+
+
+def cmd_skill(args):
+    """Print the agent skill, or with --install add it for Claude Code (~/.claude/skills/drive2disk/SKILL.md, in the
+    person's own home, written as them). Nothing is installed unless asked."""
+    if "--install" not in args:
+        sys.stdout.write(SKILL)
+        return 0
+    dest = os.path.join(HOME, ".claude", "skills", "drive2disk", "SKILL.md")
+    def put(path, text):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            f.write(text)
+        os.replace(tmp, path)
+        return path
+    try:
+        as_user(put, dest, SKILL)
+    except OSError as e:
+        print(f"Could not write {dest}: {e}", file=sys.stderr)
+        return 2
+    print(f"Installed the drive2disk skill for Claude Code: {dest}\nRemove that folder to uninstall it.")
+    return 0
+
+
 def main(argv):
+    if argv[:1] == ["skill"]:                    # the agent guide; --install adds it for Claude Code (opt-in)
+        return cmd_skill(argv[1:])
     if argv[:1] == ["store"]:                    # where this home's state, logs and mounts are (runbooks, tests)
         print(STORE)
         return 0

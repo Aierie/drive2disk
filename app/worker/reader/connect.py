@@ -1117,11 +1117,14 @@ plain folder that lives only on the service: no Drive behind it. You have the fo
   place that says so. With rclone, files whose upload was not confirmed are copied to ~/drive-unsaved: some may have
   reached the space after all, so compare before copying any back. `{path_cmd} status` says whether that check is running.
 - Each folder here is a link to where it is mounted ({ds.MNT}); delete a link and the next run of the command puts it back.
+  `find` does not follow links: use `find -L ~/drive` or `find ~/drive/<folder>/`.
 - Each Drive folder is the whole folder as the connected Google account sees it; Drive's per-file sharing is not copied.
 - Changes made in Drive arrive here on their own, usually within a few minutes; `{path_cmd} status` says how fresh each folder is.
-- If reading fails with "Permission denied" or "Input/output error", access has probably ended: run `{path_cmd} status`,
-  which says why and what to do.
+- If reading fails with "Permission denied" or "Input/output error", run `{path_cmd} status`: it says whether access
+  has ended, why, and what to do. If access is still active, try again: a read right after a save to a space can fail once.
 - "ABSENCE NOT ESTABLISHED" (exit code 3) means a folder was not completely synced: no match proves nothing, and matches shown are real but may not be all; try again later.
+- For agents: `{path_cmd} skill` prints a guide to what works here and what does not. To add it as a Claude Code
+  skill, run `{path_cmd} skill --install` (it writes ~/.claude/skills/drive2disk/SKILL.md; nothing is installed unless you ask).
 """
     try:
         ds.as_user(write_readme, os.path.join(DRIVE, "README.md"), readme)
@@ -1145,6 +1148,7 @@ plain folder that lives only on the service: no Drive behind it. You have the fo
     for n in notes:
         out(n)
     out(f"Search: {path_cmd} search <words>    Status: {path_cmd} status    Notes: " + os.path.join(DRIVE, "README.md"))
+    out(f"For agents: {path_cmd} skill (a guide); {path_cmd} skill --install adds it to Claude Code.")
     if unguarded:
         sys.exit(1)
 

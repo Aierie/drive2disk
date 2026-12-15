@@ -14,6 +14,7 @@ drive2disk: search and check the Drive folders mounted under ~/drive by the one 
   drive2disk status                     is access still on, and how fresh is each folder
   sudo drive2disk reconnect             renew this machine's access with the keys it holds (no token needed)
   drive2disk folders                    the folders and where they are mounted
+  drive2disk skill [--install]          a guide for agents: print it, or add it for Claude Code (~/.claude/skills)
   drive2disk store                      where this home's state, logs and mount points are
   drive2disk guard                      (started by the one command) watch writable spaces; see cmd_guard
 
@@ -31,6 +32,7 @@ machine being connected right now); 4 nothing usable (access ended, nothing moun
 | `drive2disk status` | is access still on, and how fresh is each folder |
 | `sudo drive2disk reconnect` | renew this machine's access with the keys it holds (no token needed) |
 | `drive2disk folders` | the folders and where they are mounted |
+| `drive2disk skill [--install]` | a guide for agents: print it, or add it for Claude Code (~/.claude/skills) |
 | `drive2disk store` | where this home's state, logs and mount points are |
 | `drive2disk guard` | (started by the one command) watch writable spaces; see cmd_guard |
 

@@ -1,7 +1,9 @@
 # Using this document store
 
 This directory is a copy of a Google Drive folder, kept in sync by a service and prepared for searching.
-Run commands from this directory.
+Run the `python3 drive2disk.py` commands below from this directory. On a machine connected with drive2disk, where this
+folder appears under `~/drive`, `drive2disk search <words>` searches every folder at once (same options) and
+`drive2disk skill` prints a short guide for agents.
 
 **Start with `python3 drive2disk.py status`.** It says which Drive folder this is, when it was last synced
 and extracted, how many files there are, which were read by OCR, which have no text, which are not extracted
@@ -20,8 +22,8 @@ overwritten on the next sync. Keep notes elsewhere.
   link. Two Google files with the same name in one folder are `name.gdoc` (the older) and `name~<first 8 characters
   of its ID>.gdoc`.
 - `drive.json` lists every item in the Drive folder; `accounting.json` lists the ones with no file here, and why.
-- `service.json` is the sync service's latest check of this folder. `status` and every `search` print it as
-  "in sync with Drive as of <time>": every change made in Drive before that time is here. A WARNING (the last sync
+- `service.json` is the sync service's latest check of this folder. `status` and the first line of a `search` print
+  it as "in sync with Drive as of <time>" (`search --json` prints matches only): every change made in Drive before that time is here. A WARNING (the last sync
   failed, a sync is running, auto-sync is off, or no check for a while) means recent Drive changes may be missing:
   say so when it matters.
 - `../INDEX.md` (and `../INDEX.json`) lists every Drive folder synced onto this disk, each with its store and freshness.
@@ -73,4 +75,6 @@ The first line of every search says how many files were searched, how many of th
   possibly more"), or wait and run `status` until it no longer prints the line (exit code 0), then search again. A
   match shown during that time is real, but the file may have changed since.
 
-You can also use `grep`, `rg` or anything else directly on `text/`. The tool adds the loose and approximate matching, the filters, and the Drive ID.
+You can also use `grep -r` or anything else directly on `text/` (`rg` too, where it is installed: a fresh Ubuntu
+machine does not have it). Under `~/drive` the folders are links: `find` needs `-L`, or a path ending in `/`. The tool
+adds the loose and approximate matching, the filters, and the Drive ID.

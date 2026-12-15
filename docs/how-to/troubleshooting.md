@@ -115,7 +115,8 @@ When approving (MCP tool or `/me`):
 
 What you will see on the machine: read-only folders fail with "Permission denied" or "Input/output error"; a writable
 space is replaced by a file that starts `Your access to the shared space` (also appended to
-`~/drive/ACCESS-ENDED.txt`). See [Shared spaces](#shared-spaces).
+`~/drive/ACCESS-ENDED.txt`). See [Shared spaces](#shared-spaces). If `drive2disk status` says access is still active, the error is something else: one
+"Input/output error" right after a save to a space was seen once on 15 Dec and the next try worked (`results/factcheck-qa.md`).
 
 ---
 

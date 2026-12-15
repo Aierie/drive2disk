@@ -306,7 +306,7 @@ async function one(m: Rpc, base: string, email: string, be: McpBackend): Promise
         const asked = m.params?.protocolVersion;
         return ok({ protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[PROTOCOLS.length - 1], capabilities: { tools: { listChanged: false } },
           serverInfo: { name: "drive2disk", title: "drive2disk", version: "1.0.0" },
-          instructions: `Signed in as ${email}. drive2disk mounts Google Drive folders and shared spaces on Linux machines. Use status to see what is shared, and connect_this_machine to get the command that connects a machine.` });
+          instructions: `Signed in as ${email}. drive2disk mounts Google Drive folders and shared spaces on Linux machines. Use status to see what is shared, and connect_this_machine to get the command that connects a machine. On a connected machine the folders are under ~/drive; \`drive2disk skill\` there prints a guide to working with them (what works, what does not), and \`drive2disk skill --install\` adds it as a Claude Code skill.` });
       }
       case "ping": return ok({});
       case "tools/list": return ok({ tools: TOOLS });

@@ -16,8 +16,9 @@ Each folder is a link under `~/drive`:
 ~/drive/README.md     notes on all of this, written at each connect
 ```
 
-`drive2disk folders` lists each folder's title and where its link is. Everything here is plain files: `ls`, `cat`,
-`grep` and `rg` work as on any folder.
+`drive2disk folders` lists each folder's title and where its link is. Everything here is plain files: `ls`, `cat`
+and `grep -r` work as on any folder. Two things differ: `find` does not follow the links (use `find -L ~/drive` or
+`find ~/drive/Reports/`), and `rg` is not on a fresh Ubuntu machine (install ripgrep, or use `grep -r`).
 
 ## Check what you have: `drive2disk status`
 
@@ -74,7 +75,7 @@ python3 drive2disk.py show "2024/High-rise evacuation survey 2024.pdf"   # one f
 
 `show` also takes a Drive ID, a live link, or a unique part of the path. Reference: [folder tool](../reference/folder-tool.md).
 
-Plain tools work too, on the text: `rg -il methodology ~/drive/Reports/text/`.
+Plain tools work too, on the text: `grep -ril methodology ~/drive/Reports/text/` (or `rg -il`, where it is installed).
 
 Things to know:
 
@@ -115,7 +116,12 @@ seconds just before the cut may or may not have reached the space (two revoke ru
 
 ## Work from an agent
 
-An agent on a connected machine needs nothing more than a shell:
+An agent on a connected machine needs nothing more than a shell. `drive2disk skill` prints a one-page guide for it:
+what works under `~/drive`, what does not, and the rules below. To make it a Claude Code skill, the person runs
+`drive2disk skill --install` once; it writes `~/.claude/skills/drive2disk/SKILL.md` in their home, and nothing is
+installed unless they run it. For other agents, put the printed guide where the agent reads its instructions (for
+example `drive2disk skill >> AGENTS.md`).
+
 
 1. `drive2disk status` first: which folders, how fresh, and whether anything is incomplete.
 2. `drive2disk search <words>`, then open the originals under `corpus/` to confirm.

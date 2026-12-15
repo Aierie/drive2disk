@@ -1623,6 +1623,26 @@ def _(home, store, cli, con, outside):
     return all(refused.values()) and ok and "\x1b" not in "".join(shown) and "\x07" not in shown[0] and "\n" not in shown[0] and "\n" in shown[1]
 
 
+
+@case("skill: `drive2disk skill` prints the agent guide; --install writes it to the person's ~/.claude/skills, as them, and only when asked")
+def _(home, store, cli, con, outside):
+    import contextlib, io
+    dest = os.path.join(home, ".claude", "skills", "drive2disk", "SKILL.md")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        c1 = cli.main(["skill"])
+    printed = buf.getvalue()
+    before = os.path.exists(dest)                          # printing installs nothing
+    with contextlib.redirect_stdout(io.StringIO()):
+        c2 = cli.main(["skill", "--install"])
+    st = os.stat(dest) if os.path.exists(dest) else None
+    text = open(dest).read() if st else ""
+    head_ok = printed.startswith("---\nname: drive2disk\ndescription: ") and text == printed
+    facts = all(x in printed for x in ("find -L", "rg", "Read-only file system", "ABSENCE NOT ESTABLISHED", "drive2disk status", "corpus/"))
+    owner_ok = st is not None and st.st_uid == os.stat(home).st_uid
+    print(f"    exit {c1}/{c2}; installed before asked: {before}; frontmatter and copy: {head_ok}; facts: {facts}; owned by the person: {owner_ok}")
+    return c1 == 0 and c2 == 0 and not before and head_ok and facts and owner_ok
+
 for k, v in results.items():
     print("skip" if v is None else "pass" if v else "FAIL", "-", k)
 sys.exit(0 if all(v is not False for v in results.values()) else 1)
