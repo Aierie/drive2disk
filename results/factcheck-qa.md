@@ -47,10 +47,10 @@ admin token. QA sign-in answers 403 (request not from the page) or 401 ("Signed 
 2. **Fixed: stale MCP tool description.** `connect_this_machine` told the agent to run the command again after
    approval. The machine connects by itself. Commit d8d9956.
 3. **Fixed: "approve it within 1 minutes"** when the command is run again near the pairing's end. Commit 7f79c4c.
-4. **Open: `find ~/drive -type d` finds nothing below `~/drive`.** The folders are symbolic links, and `find` does
+4. **Documented (follow-up below): `find ~/drive -type d` finds nothing below `~/drive`.** The folders are symbolic links, and `find` does
    not follow them. `find -L ~/drive` or `find ~/drive/Reports/` works. The voiceover names `find`; the docs do not
    say this.
-5. **Open: a transient `Input/output error`.** It came from `ls -l` on a file in a space just after it was written.
+5. **Open, documented: a transient `Input/output error`.** It came from `ls -l` on a file in a space just after it was written.
    The same command listed the file on the next line, and the script then ran from another shell. Seen once (rclone
    over S3); not investigated.
 6. **QA tooling:** the first pairing run waited for the connect command to block. It does not: it prints the
@@ -121,3 +121,48 @@ The doc changes are in the same commit as this write-up.
 - Listening to the voiceover audio.
 - Two links in `results/qa-e2e.md` point at files not imported into this repository (`../demo/footage/qa/`,
   `ui-restyle.md`).
+
+## Follow-up: an agent skill for `~/drive` (15 Dec, builds `67db070` and `5abe6da`)
+
+**What changed**
+
+- **`drive2disk skill`** prints a one-page guide for agents, in the form of a Claude Code `SKILL.md`. It covers:
+  - the layout;
+  - what works: `ls`, `cat`, `grep -r`, `find -L`, notes in a space;
+  - what does not: `find` without `-L`, `rg` on a fresh machine, writing in a Drive folder, audio, skipped items,
+    per-file sharing;
+  - six rules: no match is not absence; check OCR'd numbers against the original; quote freshness; run `status`
+    before calling an error the end of access; never handle tokens.
+- **`drive2disk skill --install`** writes the guide to `~/.claude/skills/drive2disk/SKILL.md`, as the person.
+  Nothing is installed unless they run it.
+- **Pointers to it:** `~/drive/README.md`, the connect command's last line, the MCP server's instructions and
+  `docs/how-to/search-and-read.md` now mention it.
+- **Wording fixed:**
+  - the README's advice on "Input/output error" now says to run `status` first;
+  - `AGENT.md` names the machine-wide search, notes `rg` and `find -L`, and no longer says every search prints the
+    freshness line.
+
+**Found and fixed**
+
+The service re-copies a folder's search program and `AGENT.md` into idle folders after a deploy. It decided whether to
+do so by the search program's hash alone, so a change to `AGENT.md` alone never reached existing folders: a fresh
+machine still read the old text after the deploy. The version now covers all three files it copies. Commit 5abe6da;
+sync model 300/300 (4,200 steps).
+
+**Checked**
+
+| Check | Result |
+|---|---|
+| Reader tests | 65/65, including a new case: print, install only when asked, copy identical, file owned by the person |
+| Unit tests, `tsc`, generated docs, bundle check | all pass |
+| Local install, without sudo and through sudo | file owned by the person both times |
+| Fresh Archil sandbox on production, reader token for Reports and team-notes | the connect output points to the skill; `~/drive/README.md` has the new lines; `drive2disk skill` printed 65 lines; `~/.claude` did not exist until `--install`, which then wrote the file owned by the person |
+| `find` on the same sandbox | `find ~/drive -maxdepth 2`: 4 entries; `find -L`: 17 |
+| `AGENT.md` reaching existing folders | before the fix: still the old text after the deploy. After it, from the first sync cycle: the new text |
+
+**Not tested**
+
+- Claude Code itself loading the installed skill on a connected machine.
+- The MCP instructions text as an MCP client shows it after the deploy (this session's connector keeps the
+  instructions it had at connect).
+
