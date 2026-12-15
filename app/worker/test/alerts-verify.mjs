@@ -1,5 +1,5 @@
 // How a receiver checks a drive2disk alert (Standard Webhooks). Node 18+, no dependencies.
-// docs/admin-guide.md quotes this file; test/alerts-local.mjs uses it to check real deliveries.
+// docs/how-to/set-up-alerts.md quotes this file; test/alerts-local.mjs uses it to check real deliveries.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 const seen = new Map(); // webhook-id -> when it was handled
