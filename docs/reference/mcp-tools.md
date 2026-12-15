@@ -5,7 +5,7 @@
 Server `drive2disk` version 1.0.0, at `<service>/mcp` (streamable HTTP, JSON responses, stateless).
 Protocol versions accepted: `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`. OAuth scope: `drive2disk`.
 The client signs the person in through Cloudflare Access; every tool acts as that email address.
-The server exists only when the Access settings are present (see the [admin guide](../admin-guide.md#7-sign-in-by-identity-access-mcp-and-me)).
+The server exists only when the Access settings are present (see [Set up sign-in](../how-to/set-up-sign-in.md)).
 
 | Tool | Title | Read-only |
 |---|---|---|

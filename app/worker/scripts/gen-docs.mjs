@@ -60,7 +60,7 @@ function cliPage() {
   return HEAD("app/worker/reader/drive2disk-cli.py (its help text, `drive2disk --help`)")
     + "# `drive2disk` command reference\n\n"
     + "The command the one command installs at `/usr/local/bin/drive2disk`. This is its own help text, then the same as a table.\n"
-    + "For what each line of `status` means and how to read a search, see [Using the folders](../using-the-folders.md).\n\n"
+    + "For what each line of `status` and `search` means, and the exit codes in detail, see [status and search output](status-and-search-output.md).\n\n"
     + "## Help text\n\n```text\n" + help + "\n```\n\n"
     + "## Subcommands\n\n| Command | What it does |\n|---|---|\n"
     + cmds.map(([c, d]) => `| \`${cell(c)}\` | ${cell(d)} |`).join("\n") + "\n\n"
@@ -178,7 +178,7 @@ function mcpPage() {
     + `Server \`${info?.[1] ?? "?"}\` version ${info?.[2] ?? "?"}, at \`<service>/mcp\` (streamable HTTP, JSON responses, stateless).\n`
     + `Protocol versions accepted: ${protocols.map((p) => `\`${p}\``).join(", ")}. OAuth scope: \`${scope ?? "?"}\`.\n`
     + "The client signs the person in through Cloudflare Access; every tool acts as that email address.\n"
-    + "The server exists only when the Access settings are present (see the [admin guide](../admin-guide.md#7-sign-in-by-identity-access-mcp-and-me)).\n\n"
+    + "The server exists only when the Access settings are present (see [Set up sign-in](../how-to/set-up-sign-in.md)).\n\n"
     + `| Tool | Title | Read-only |\n|---|---|---|\n${tools.map((t) => `| [\`${t.name}\`](#${t.name}) | ${cell(t.title ?? "")} | ${t.annotations?.readOnlyHint ? "yes" : "no"} |`).join("\n")}\n`;
   for (const t of tools) {
     md += `\n## \`${t.name}\`\n\n**${t.title ?? t.name}.** ${t.description}\n\n${schemaRows(t.inputSchema ?? {})}\nInput schema:\n\n\`\`\`json\n${JSON.stringify(t.inputSchema, null, 2)}\n\`\`\`\n`;

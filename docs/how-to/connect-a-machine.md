@@ -1,24 +1,12 @@
-# Connecting a machine
+# Connect a machine
 
 For anyone who puts the folders on a Linux machine: their own laptop, a server, or an agent's sandbox.
 
 The service address in these pages is `https://drive2disk.example.workers.dev`. Use the one your admin gives you.
 
-Contents:
-
-1. [Before you start](#1-before-you-start)
-2. [With a reader token](#2-with-a-reader-token)
-3. [With no token: pairing](#3-with-no-token-pairing)
-4. [A one-time command for your own computer](#4-a-one-time-command-for-your-own-computer)
-5. [Environment tokens: machines with nobody there](#5-environment-tokens-machines-with-nobody-there)
-6. [What lands on the machine, and what never does](#6-what-lands-on-the-machine-and-what-never-does)
-7. [Renewal and expiry](#7-renewal-and-expiry)
-8. [After a restart or a crashed mount](#8-after-a-restart-or-a-crashed-mount)
-9. [Disconnecting](#9-disconnecting)
-
 ---
 
-## 1. Before you start
+## Before you start
 
 Every way in ends with the same program, **the one command**:
 
@@ -38,16 +26,11 @@ The machine needs:
 - `python3` and `curl`. The command installs them if they are missing (`apt-get`, `dnf` or `apk`). It also installs
   Archil's client, or rclone and FUSE 3, as the route needs.
 
-Words used here:
-
-- **Session**: one machine's access, named by 8 characters such as `2e901d56`. The admin page lists machines by it.
-- **Machine key**: a secret the machine makes for itself and keeps in root's folder. It renews the session with no
-  token. Nobody types it or sees it.
-- **Guard**: a background check, run as root, that asks the service about this machine every 15 seconds.
+Words such as **session**, **machine key** and **guard** are defined in the [glossary](../reference/glossary.md).
 
 ---
 
-## 2. With a reader token
+## With a reader token
 
 The admin gives you a command that holds a **reader token** (a secret starting `dsr_`):
 
@@ -69,7 +52,7 @@ curl -fsSL https://drive2disk.example.workers.dev/get | DRIVE2DISK_TOKEN='dsr_�
 
 3. Check it: `drive2disk status`.
 
-Measured: both folders mounted in 9.8 s on a laptop, and 9.5 s on a second machine ([`demo/README.md`](../demo/README.md)).
+Measured: both folders mounted in 9.8 s on a laptop, and 9.5 s on a second machine ([`demo/README.md`](../../demo/README.md)).
 
 Good to know:
 
@@ -81,28 +64,11 @@ Good to know:
 
 ---
 
-## 3. With no token: pairing
+## With no token: pairing
 
-For people who sign in with their email (the admin made them a **grant**, see the
-[admin guide](admin-guide.md#7-sign-in-by-identity-access-mcp-and-me)). Nothing secret is copied anywhere: the machine
-makes its own secret and sends only a hash of it.
-
-```mermaid
-sequenceDiagram
-  participant M as Machine
-  participant S as Service
-  participant P as Maya, in her browser
-  M->>M: make a pairing secret, keep it in root's folder
-  M->>S: the secret's hash, the host name
-  S-->>M: pairing ID K7QX-2M4P (approve within 10 minutes)
-  M-->>P: prints the ID
-  loop every 3 seconds, until approved
-    M->>S: approved yet?
-  end
-  P->>S: approve K7QX-2M4P at /me?pair=K7QX-2M4P, signed in
-  S-->>M: one session, with only the approved folders
-  M->>M: mount, start the guard, delete the pairing secret
-```
+For people who sign in with their email (the admin made them a **grant**: see
+[Give access](give-access.md#create-a-grant)). Nothing secret is copied anywhere: the machine makes its own secret
+and sends only a hash of it. The exchange is drawn in [How it works](../explanation/how-it-works.md#mount).
 
 ### Step 1: run the command with no token
 
@@ -191,7 +157,7 @@ deployed service.
 
 ---
 
-## 4. A one-time command for your own computer
+## A one-time command for your own computer
 
 At `/me`, under **Your own computer**, **One-time command** shows a command once:
 
@@ -211,7 +177,7 @@ steps above; with one, it returns the approval link (it never approves).
 
 ---
 
-## 5. Environment tokens: machines with nobody there
+## Environment tokens: machines with nobody there
 
 A setup script, a scheduled job or an agent's sandbox may connect with nobody there to approve a pairing. For these the
 person makes an **environment token** at `/me` (section **Environment tokens**, **Create environment token**) and puts
@@ -233,66 +199,14 @@ access). Revoking the grant stops it too.
 
 ---
 
-## 6. What lands on the machine, and what never does
+## What lands on the machine
 
-### In root's folder
-
-Each home that connects gets one folder, owned by root:
-
-```text
-/var/lib/drive2disk/<uid>-<10 characters of a hash of the home's path>/
-```
-
-`drive2disk store` prints it. It is closed to everyone (mode 0700) except the person, who may pass through it but not
-list it (an ACL entry). On a filesystem without ACLs it is left passable by everyone (0711), and the run says so:
-other users could then reach the read-only Drive folders if they guessed the names; writable spaces over rclone admit
-only the person.
-
-| File | Owner and mode | What it is |
-|---|---|---|
-| `sessions-held.json` | root, 0600 | The machine keys of this machine's sessions. They renew access. |
-| `view-key` | the person, 0600 | The person's key. It can only ask the service about this machine's session. |
-| `state.json` | root, 0644 | What is mounted, where, which session, until when. No secret. |
-| `rclone.conf` | root, 0600 | The session's Archil S3 keys, when mounted with rclone. |
-| `mnt/<session>/<folder>/` | root | The mount points. |
-| `connect.py`, `drive2disk` | root | Root's copies of the program, used by `sudo drive2disk reconnect` and the guard. |
-| `guard.log`, `guard.status`, `logs/` | root | What the guard did, and the mount programs' logs. |
-| `pairing.json` | root, 0600 | Only while a pairing waits: the pairing secret. Deleted once connected. |
-| `remount.json`, `renew.last` | root, 0600 | When the guard last tried to mount again or to renew. |
-
-Also `/usr/local/bin/drive2disk` (root, 0755): the `drive2disk` command.
-
-### In your home
-
-| Path | What it is |
-|---|---|
-| `~/drive/<Folder>` | A link to the folder's mount point. Delete it and the next run puts it back. |
-| `~/drive/README.md` | Notes on the folders, written at each connect. |
-| `~/drive/RENEW-SOON.txt` | Only when the session ends within 12 hours (section 7). |
-| `~/drive/ACCESS-ENDED.txt` | Only after a writable space was taken away (section 9). |
-| `~/drive-unsaved/<space>-<time>/` | Only if files saved in a space were not confirmed as uploaded when it was taken away. |
-
-All of these are written as you, never as root. Root reads nothing from your home.
-
-### Who can read what
-
-- **Drive folders** are read-only for everyone on the machine who can reach them.
-- **Spaces mounted with rclone** show every file as yours (`--uid`, `--umask 077`); other users cannot open them.
-- **Spaces mounted with Archil's client** keep each file's owner from the disk. A space's top folder belongs to root
-  there, so only root could save into it. A writer who is not root therefore gets rclone first, and the run says so if
-  it fell back to Archil's client.
-
-### What never lands on the machine
-
-- **The Google grant.** It stays in the service. A machine holds only Archil credentials for one session, which expire
-  on Archil's own clock after 3 days.
-- **A reusable token**, with pairing, a one-time code or a proxy-injected environment token. With a reader token, the
-  program keeps no copy; only your shell history has it.
-- **Another machine's access.** Each machine has its own session and its own credentials.
+Every file the command writes, with its owner and mode, and what never lands on the machine, is in the
+[files and folders reference](../reference/files-and-folders.md#on-the-machine).
 
 ---
 
-## 7. Renewal and expiry
+## Renewal and expiry
 
 Every session lasts **3 days**. Archil's credentials end then by themselves, even if the service is down. A machine
 renews by trading its **machine key** for a new session, with no token:
@@ -303,37 +217,17 @@ sudo drive2disk reconnect
 
 Running the one command again with no token does the same on a machine that already holds keys.
 
-```mermaid
-flowchart TD
-  A[Session starts: 3 days] --> B{12 h left?}
-  B -- no --> A
-  B -- yes --> C[~/drive/RENEW-SOON.txt appears]
-  C --> D{A writable space on this machine?}
-  D -- no --> E[The guard renews by itself, at most once an hour]
-  D -- yes --> F[You save your work, then run sudo drive2disk reconnect]
-  F --> G{Done before the last 10 minutes?}
-  G -- no --> H[The guard takes the writable space away 10 minutes before the end]
-  G -- yes --> A
-  E --> A
-```
+Renew before the session runs out when `~/drive/RENEW-SOON.txt` appears (12 hours before the end). With no writable
+space on the machine, the guard renews by itself; with a writable space, save your work first, then run the command
+above. If you do not, the guard takes the space away 10 minutes before the end. A key renews only within 30 days of
+its session's start. A session approved for once is never renewed: run the one command again and approve the new
+pairing ID. The full rules, with what was measured, are in
+[How it works](../explanation/how-it-works.md#a-machines-life-sessions-and-renewal).
 
-The rules, as the code has them:
-
-- **12 hours before the end**, `~/drive/RENEW-SOON.txt` says when access runs out and what to run.
-- **With no writable space on the machine**, the guard renews by itself, at most once an hour. A renewal remounts
-  everything, so it never does this while you may be saving into a space.
-- **With a writable space**, you renew: save your work, then `sudo drive2disk reconnect`. If you do not, the guard
-  takes the space away **10 minutes before the end**, so that no save is accepted that cannot reach the space.
-  Measured with 3-minute sessions: the space was cut 59 s before the end and 303 writes were all kept (M3); with the
-  cut turned off, writes stopped 0.5–2.5 s before Archil's expiry (M2) (`results/tear.md`).
-- **A key renews only within 30 days** of its session's start, and never past the token's or grant's end date. A
-  machine left off for longer says `This machine's access expired too long ago to be renewed by its key.`: run the one
-  command again.
-- **Sessions approved for once** ("keep this machine connected" unticked) are **never renewed**. `RENEW-SOON.txt` then says to run the one command again and approve the new pairing ID. While such a
-  session lasts, running the command again re-keys it (it mounts again, with the same end); once it is over, the
-  command asks for a new pairing.
-- If a renewal fails for a passing reason (the service unreachable), the machine says `This machine keeps its access
-  and tries again by itself every hour`, and `drive2disk status` shows `Renewal: the last one failed (…)`.
+A machine whose key is more than 30 days past its session's start says `This machine's access expired too long ago to be renewed by its
+key.`: run the one command again. If a renewal fails for a passing reason (the service unreachable), the machine
+says `This machine keeps its access and tries again by itself every hour`, and `drive2disk status` shows
+`Renewal: the last one failed (…)`.
 
 `drive2disk status` always says which case you are in:
 
@@ -350,7 +244,7 @@ only (P17). A once-approved session running out after 24 hours on production is 
 
 ---
 
-## 8. After a restart or a crashed mount
+## After a restart or a crashed mount
 
 A machine that restarts loses its mounts. So does a folder whose mount program died ("Transport endpoint is not
 connected"). The links under `~/drive` then lead to empty folders, which must never read as "no files". So:
@@ -405,25 +299,8 @@ live machine (covered by the reader's tests only).
 
 ---
 
-## 9. Disconnecting
+## Disconnecting
 
-There is **no `drive2disk disconnect` command**. Ways to take a machine off:
-
-1. **The admin presses End** on the machine's line on the admin page. Its credentials are deleted at once and its key
-   can never renew it again. A writable space on it is replaced by a notice within about 10 s (9.5–10.5 s on
-   production, `results/tear.md` P12). The person with the grant can also End it at `/me` (2.).
-2. **The person presses End** on the machine's line at `/me`, for machines of their own grants and environment
-   tokens. The machine is told `the person this machine was approved for ended its access`.
-3. **Revoke the token that connected it**: the admin for a reader token or grant, or the person at `/me` for an
-   environment token. Every machine of that token loses access.
-4. **Let it run out.** A session that is not renewed ends after 3 days; one approved for once (keep unticked), after at most 24 hours.
-   A machine with no writable space renews itself, so this only works if it is switched off or the guard is stopped.
-
-When access to a writable space ends, the guard unmounts it and leaves, in its place, a file that starts `Your access to
-the shared space` and says why; it also appends the reason to `~/drive/ACCESS-ENDED.txt`. Files whose upload was not
-confirmed are copied to `~/drive-unsaved/` first: some may have reached the space after all, so compare before copying
-any back. Read-only folders stay mounted but fail with "Permission denied" or "Input/output error".
-
-To remove the mounts by hand afterwards (as root): `drive2disk store` shows the store folder; the mount points are under
-its `mnt/`. Unmount each with `fusermount3 -u <mount point>` (or `umount -l <mount point>`), then delete the links under
-`~/drive`. The program's own teardown uses the same commands. A later run of the one command starts again from scratch.
+There is no `drive2disk disconnect` command. The admin can End the machine, the person can End it at `/me`, or the
+token that connected it can be revoked; what the machine is left with, and how to remove the mounts by hand, is in
+[End access](end-access.md#every-way-a-machine-loses-access).

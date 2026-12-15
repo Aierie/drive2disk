@@ -10,7 +10,7 @@ drive2disk status
 ```
 
 It asks the service and says what is wrong and what to do. Its lines are explained in
-[Using the folders](using-the-folders.md#4-checking-drive2disk-status-line-by-line).
+[the status and search output reference](../reference/status-and-search-output.md#drive2disk-status-output).
 
 Contents:
 
@@ -43,7 +43,7 @@ Contents:
 | `An earlier version of this command is still mounted or running here. Undo it first, as root, then run the command again:` followed by commands | Run the listed commands (they unmount and stop the old version), then the one command. |
 | `NOT mounted: … The background check that tells you when access to a writable space ends could not be started, so the space was not mounted. Run the command again; if this repeats, ask the admin.` | A writable space is mounted only while the guard watches it. Run the command again. |
 | `Note: … is mounted with Archil's own client, which keeps files' owners: on this machine only root can save there. Install rclone and FUSE 3 (fusermount3), then run the command again, to save as yourself.` | rclone was not available, so you cannot save into that space as yourself. Do what it says. |
-| `This filesystem has no ACLs (…), so other users of this machine can reach the folders mounted in … if they know their names. …` | Root's folder could not be closed to other users. See [Known limits](security-model.md#known-limits). |
+| `This filesystem has no ACLs (…), so other users of this machine can reach the folders mounted in … if they know their names. …` | Root's folder could not be closed to other users. See [Known limits](../explanation/security-model.md#known-limits). |
 | `Files an earlier mount had not confirmed as uploaded were NOT uploaded now; they are in …. Compare before copying any back.` | A previous mount of a space left unconfirmed files. Check them against the space. |
 | `drive2disk: … is not owned by user …: this program puts links there and will not.` | Your home belongs to someone else. Run as the home's owner. |
 | `drive2disk: … can be written by other users: this program puts links there and will not.` | Make your home writable by you only (`chmod go-w ~`). |
@@ -143,7 +143,7 @@ space is replaced by a file that starts `Your access to the shared space` (also 
 
 | Message | What it means and what to do |
 |---|---|
-| `…: NOT MOUNTED on this machine (it restarted, or the program serving it stopped). Nothing is lost.` | The mount is gone. The rest of the line says whether the guard mounts it again. `sudo drive2disk reconnect` does it now. See [after a restart](connecting-a-machine.md#8-after-a-restart-or-a-crashed-mount). |
+| `…: NOT MOUNTED on this machine (it restarted, or the program serving it stopped). Nothing is lost.` | The mount is gone. The rest of the line says whether the guard mounts it again. `sudo drive2disk reconnect` does it now. See [after a restart](connect-a-machine.md#after-a-restart-or-a-crashed-mount). |
 | `… Run sudo drive2disk reconnect to mount it again (the guard that would is not running).` | Usual after a reboot: nothing restarts the guard. Run it. |
 | `… The guard tries again at … (its last N attempts did not mount it); sudo drive2disk reconnect does it now.` | Mounting again failed; it waits up to 5 minutes between tries. Run `sudo drive2disk reconnect` to see the error. |
 | `… It is not mounted again by itself: a space you write to is still mounted here, and mounting again would interrupt saving there; save your work, then run sudo drive2disk reconnect.` | Do that. |
@@ -201,10 +201,10 @@ space is replaced by a file that starts `Your access to the shared space` (also 
 | "method not allowed" after **Sign out** | A known fault: sign-out works, but the page it sends you to does not exist. Close the tab. |
 | `No such environment token of yours.` | Reload the page. |
 | `Signed in as …. No folders are shared with this account. …` (MCP tools) | Ask the admin for a grant for that email. |
-| `That is not the admin token.` / `Paste the admin token to open this page.` (admin page) | Paste the current admin token. If it was lost, make a new one (see the [admin guide](admin-guide.md#the-admin-token)). |
+| `That is not the admin token.` / `Paste the admin token to open this page.` (admin page) | Paste the current admin token. If it was lost, make a new one (see the [Deploy](deploy.md#2-make-the-admin-token)). |
 | `Drive folders are read-only.` (admin page or API) | Only spaces can be given with write access. |
 | `Type the space's name to delete it.` | Type the space's exact name to confirm. |
 | Folder card says **Needs attention**: `Google access expired or was removed: connect Google again` | Press **Connect Google**. In a Google project in Testing this happens every 7 days. |
 
 For incidents (a leaked credential, an Archil outage, a stuck sync, a deleted space), use the runbooks in
-[`app/worker/RUNBOOKS.md`](../app/worker/RUNBOOKS.md).
+[`app/worker/RUNBOOKS.md`](../../app/worker/RUNBOOKS.md).

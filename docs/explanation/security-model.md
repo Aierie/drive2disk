@@ -177,7 +177,7 @@ it.
 
 **After a restart, nothing restarts the guard by itself.** Until root runs `drive2disk` (or the one command) again,
 a writable space whose access ended is not taken away on that machine: Archil refuses the saves, but rclone's cache
-may still accept them locally. See [Connecting a machine](connecting-a-machine.md#8-after-a-restart-or-a-crashed-mount).
+may still accept them locally. See [Connect a machine](../how-to/connect-a-machine.md#after-a-restart-or-a-crashed-mount).
 
 **Without ACLs, the store is reachable by other local users.** On a filesystem that refuses the ACL, root's folder is
 left at 0711 and the run says so. Other users who guess the paths could read the read-only Drive folders; writable
@@ -189,7 +189,7 @@ service from then on, even if a copy of it was kept (OWASP D2D-04).
 **Disconnect Google ends every grant of the OAuth client** for that Google account, not only drive2disk's folders
 (gap 46 in [`results/gaps.md`](../../results/gaps.md)). `[untested]` on the deployed service.
 
-**Google projects in Testing** end the consent after 7 days ([`SETUP-google.md`](../../app/worker/SETUP-google.md)).
+**Google projects in Testing** end the consent after 7 days ([Set up the Google OAuth client](../how-to/set-up-google-oauth.md)).
 
 **Tested on Ubuntu 24.04 only.** Other distributions and macOS are not supported or not tested.
 

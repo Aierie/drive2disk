@@ -3,7 +3,7 @@
 # `drive2disk` command reference
 
 The command the one command installs at `/usr/local/bin/drive2disk`. This is its own help text, then the same as a table.
-For what each line of `status` means and how to read a search, see [Using the folders](../using-the-folders.md).
+For what each line of `status` and `search` means, and the exit codes in detail, see [status and search output](status-and-search-output.md).
 
 ## Help text
 
