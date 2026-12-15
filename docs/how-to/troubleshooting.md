@@ -201,7 +201,7 @@ space is replaced by a file that starts `Your access to the shared space` (also 
 | "method not allowed" after **Sign out** | A known fault: sign-out works, but the page it sends you to does not exist. Close the tab. |
 | `No such environment token of yours.` | Reload the page. |
 | `Signed in as …. No folders are shared with this account. …` (MCP tools) | Ask the admin for a grant for that email. |
-| `That is not the admin token.` / `Paste the admin token to open this page.` (admin page) | Paste the current admin token. If it was lost, make a new one (see the [Deploy](deploy.md#2-make-the-admin-token)). |
+| `That is not the admin token.` / `Paste the admin token to open this page.` (admin page) | Paste the current admin token. If it was lost, make a new one (see [Deploy](deploy.md#2-make-the-admin-token)). |
 | `Drive folders are read-only.` (admin page or API) | Only spaces can be given with write access. |
 | `Type the space's name to delete it.` | Type the space's exact name to confirm. |
 | Folder card says **Needs attention**: `Google access expired or was removed: connect Google again` | Press **Connect Google**. In a Google project in Testing this happens every 7 days. |

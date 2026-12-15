@@ -27,6 +27,5 @@ and the test build's extra routes in [dev-routes.md](dev-routes.md).
 
 ## Names that look odd
 
-The Worker is named `archil-spike-d`, its Durable Object class `SpikeD` and the binding `SPIKE`; some state paths
-and storage keys contain `drivesearch`. These names come from the project's first spike and are kept because
-deployed state is bound to them. See the [glossary](glossary.md).
+`archil-spike-d`, `SpikeD`, `SPIKE` and `drivesearch` come from the project's first spike: see the
+[glossary](glossary.md#names-kept-from-the-first-spike).

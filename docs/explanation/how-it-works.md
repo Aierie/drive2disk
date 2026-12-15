@@ -169,6 +169,6 @@ then deployed to production and checked end to end there
 
 ## Names kept from the first spike
 
-Some names come from the project's first spike and were kept because deployed state is bound to them: the Worker
-`archil-spike-d`, the Durable Object class `SpikeD` and its binding `SPIKE`, and `drivesearch` (the product's earlier
-name) in some state paths and storage keys. Renaming them would mean migrating that state, so they stay.
+The Worker `archil-spike-d`, the class `SpikeD`, the binding `SPIKE` and `drivesearch` in some storage keys come from
+the project's first spike and are kept because deployed state is bound to them. See the
+[glossary](../reference/glossary.md#names-kept-from-the-first-spike).

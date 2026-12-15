@@ -47,7 +47,9 @@ On 36 finance tasks over one synthetic corpus, with the same model and prompt on
 | Teams | Shared writable spaces on the same disk; a note reached another machine in about 10 s | n/a | Only through Drive itself |
 
 The agent on the disk was faster on 29 of the 36 tasks and cheaper on 35. Limits of this result: one company's
-synthetic corpus, each task run once. Source: [`results/drivesearch-e2e.md`](../../results/drivesearch-e2e.md),
+synthetic corpus, each task run once; the agent had no mounted folder but reached the disk through `./run`, one exec
+call in an Archil VM per command; 7 sessions hit a container limit at creation and are timed from the start that
+ran. Source: [`results/drivesearch-e2e.md`](../../results/drivesearch-e2e.md),
 section 3, and [`drive2disk/README.md`](../../drive2disk/README.md). Every other figure, with how it was checked and
 what failed, is in [`EVIDENCE.md`](../../EVIDENCE.md).
 
@@ -65,7 +67,8 @@ Other measured figures, from the same write-ups and the demo:
 ## What it is not
 
 - **Not two-way sync.** Drive is read-only by design: nothing is written back to Drive. Spaces are separate folders
-  on the disk. (A write-back beta exists, off by default; its live path is untested,
+  on the disk. (A write-back beta exists behind `DS_BETA_WRITEBACK`: the committed configuration turns the switch on, and nothing
+  is copied until the admin turns it on for a space. Its live path is untested,
   [`results/writeback-beta.md`](../../results/writeback-beta.md).)
 - **Not Drive's sharing model.** A copy holds the whole folder as the connected Google account sees it. Drive's
   per-file sharing is not copied: anyone given the folder sees every file in it.

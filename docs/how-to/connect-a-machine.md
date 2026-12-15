@@ -220,8 +220,9 @@ Running the one command again with no token does the same on a machine that alre
 Renew before the session runs out when `~/drive/RENEW-SOON.txt` appears (12 hours before the end). With no writable
 space on the machine, the guard renews by itself; with a writable space, save your work first, then run the command
 above. If you do not, the guard takes the space away 10 minutes before the end. A key renews only within 30 days of
-its session's start. A session approved for once is never renewed: run the one command again and approve the new
-pairing ID. The full rules, with what was measured, are in
+its session's start. A session approved for once is never renewed: `RENEW-SOON.txt` then says to run the one command
+again and approve the new pairing ID. While such a session lasts, running the command again re-keys it (it mounts
+again, with the same end); once it is over, the command asks for a new pairing. The full rules, with what was measured, are in
 [How it works](../explanation/how-it-works.md#a-machines-life-sessions-and-renewal).
 
 A machine whose key is more than 30 days past its session's start says `This machine's access expired too long ago to be renewed by its

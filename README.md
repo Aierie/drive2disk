@@ -51,9 +51,8 @@ reading of the whole code, with its weak points, is the
 | `demo/` | The video, its page, and the scripts that recorded and assembled it (`demo/make/`). |
 | `results/` | Dated write-ups of the test passes that the code and docs cite. See [`results/README.md`](results/README.md). |
 
-Some names come from the project's first spike and were kept because deployed state is bound to them: the Worker
-`archil-spike-d`, the Durable Object class `SpikeD` and its binding `SPIKE`, and `drivesearch` (the product's earlier
-name) in some state paths and storage keys.
+The names `archil-spike-d` (the Worker), `SpikeD`, `SPIKE` and `drivesearch` come from the project's first spike and
+are kept because deployed state is bound to them ([glossary](docs/reference/glossary.md#names-kept-from-the-first-spike)).
 
 ## About this repository
 

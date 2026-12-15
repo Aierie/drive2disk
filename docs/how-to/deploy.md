@@ -24,8 +24,17 @@ The Worker keeps the name `archil-spike-d` from the project's first spike (see t
 
 ## 1. Fill in the configuration
 
-Set your disk's ID as `ARCHIL_DISK_ID`, your region as `ARCHIL_REGION`, the service's address as `PUBLIC_BASE`, your
-KV namespace (for sign-in, optional) and your alert sender (optional) in `app/worker/wrangler.jsonc`. To keep your IDs
+Create the working disk in Archil first; the service creates every other disk itself. Then, in
+`app/worker/wrangler.jsonc`, set `ARCHIL_DISK_ID` to that disk's ID, `ARCHIL_REGION` to its region and `PUBLIC_BASE`
+to the service's address. The file also carries two bindings with placeholders:
+
+- `kv_namespaces` (`OAUTH_KV`, used by sign-in): create a KV namespace and put its ID in place of
+  `<kv-namespace-id>`, or remove the line if you will not [set up sign-in](set-up-sign-in.md);
+- `send_email` (`ALERT_EMAIL`) and `DS_ALERT_FROM`: see [Set up alerts](set-up-alerts.md#2-make-email-work).
+
+**[not verified]** Which of these a first deploy refuses when left as placeholders was not tried.
+
+To keep your IDs
 out of the tracked file, copy `wrangler.jsonc` to `wrangler.local.jsonc` (ignored by git) and fill that in instead.
 `npm run deploy` reads it when `WRANGLER_CONFIG=wrangler.local.jsonc` is set (step 5); `wrangler` commands take
 `--config wrangler.local.jsonc`.
@@ -50,7 +59,7 @@ tokens and grants you gave keep working. On production the replacement took effe
 npx wrangler secret put ARCHIL_API_KEY
 ```
 
-Set `ARCHIL_REGION` and `ARCHIL_DISK_ID` in `wrangler.jsonc`. The service creates one disk per folder and per space by
+The service creates one disk per folder and per space by
 itself, named `dsf-<instance tag>-…`.
 
 ## 4. Make the Google OAuth client

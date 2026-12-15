@@ -46,11 +46,13 @@ A project with no billing account is fine; the Drive API does not need billing.
 3. If it creates a different client type (for example Desktop), go to **Clients → Create client** in the same
    project and make a **Web application** client with that redirect URI.
 4. Enable the Drive API in that project: `gcloud services enable drive.googleapis.com --project <its id>`.
-5. Under **Data access**, add `drive.readonly`.
+5. Under **Data access**, add `drive.readonly`. Also add `drive.file` if you leave `DS_BETA_WRITEBACK=1` (the
+   committed setting), so the write-back beta's consent matches.
 6. Go on to step 3 with this client's ID and secret.
 
-`[untested]` The deployed service used an External project in Testing (2b). The Personal route was not run with
-this service.
+`[untested]` The deployed service used an External project in Testing (2b), with a personal Google account;
+Workspace accounts were not tried. The Personal route was not run with this service, so two questions about it are
+open: whether `drive.readonly` is granted without a warning screen, and whether the refresh token outlives 7 days.
 
 ## 2b. External project, in Testing
 
@@ -64,8 +66,8 @@ in 2026: `gcloud iap oauth-clients create --help`). In the browser, in the proje
    - Contact email: yours. Agree, **Create**.
 2. **Audience** page: publishing status stays **Testing**. Under **Test users**, add the Google account whose Drive
    you will share.
-3. **Data access** page → **Add or remove scopes** → add `https://www.googleapis.com/auth/drive.readonly`, then
-   **Save**.
+3. **Data access** page → **Add or remove scopes** → add `https://www.googleapis.com/auth/drive.readonly` (and
+   `https://www.googleapis.com/auth/drive.file` if you leave `DS_BETA_WRITEBACK=1`), then **Save**.
 4. **Clients** page → **Create client**:
    - Application type: **Web application**. Name: `drive2disk`.
    - Authorized redirect URIs, exactly the redirect URI above.

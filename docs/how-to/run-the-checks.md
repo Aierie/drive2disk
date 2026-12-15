@@ -23,7 +23,8 @@ npm install
 Two models in `test/tear/` are not in `test:tear`: `npx tear test test/tear/alerts.tear.ts --runs 300`, and
 `pair.tear.ts`, which runs the real reader as processes and needs Python 3 and Linux.
 
-The reader's own checks run as root, because the reader does (from `app/worker`):
+The reader's own checks; run them with `sudo` for the full set (as another user, the checks that need two users are
+skipped). From `app/worker`:
 
 ```bash
 sudo python3 test/lint-reader.py && sudo python3 test/reader-cut.py

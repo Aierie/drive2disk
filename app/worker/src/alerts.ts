@@ -203,7 +203,7 @@ function sameBytes(a: Uint8Array, b: Uint8Array) {
   return d === 0;
 }
 
-/** What a receiver does (also the admin guide's snippet): any of the signatures matches, and the timestamp is
+/** What a receiver does (also the snippet in docs/how-to/set-up-alerts.md): any of the signatures matches, and the timestamp is
  *  within TOLERANCE_S of now. Throws with the reason otherwise. */
 export async function verify(secret: string, headers: { get(n: string): string | null }, body: string, nowMs = Date.now()): Promise<true> {
   const id = headers.get("webhook-id"), ts = headers.get("webhook-timestamp"), sigs = headers.get("webhook-signature");

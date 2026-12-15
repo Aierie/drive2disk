@@ -10,8 +10,10 @@ production check ([`results/production-check.md`](../../results/production-check
   and [Set up the Google OAuth client](../how-to/set-up-google-oauth.md) first. A fresh deployment to new accounts is
   **[not verified]**: this path was run on the project's own deployment.
 - **The admin token**, and the admin page open at `https://drive2disk.example.workers.dev/admin` (your address instead).
-- **A small Drive folder** in the connected Google account: a few files, at least one PDF or a photo of a page. Or
-  build one with [Make a Drive test folder](../how-to/make-a-drive-test-folder.md).
+- **The Drive test folder** `archil-sync-test` in the connected Google account, built by the first script in
+  [Make a Drive test folder](../how-to/make-a-drive-test-folder.md). Its Google Doc "Project notes" contains the word
+  `quokka`, and the second script adds the word `wombat`; the steps below search for both. `[untested]` The demo and the production check ran these steps on other folders,
+  not on this one; the search lines below are taken from the scripts' text.
 - **A Linux machine** where you can use `sudo`, with FUSE (`/dev/fuse`) and outbound HTTPS. The path was run on
   Ubuntu 24.04, the only system tested. A fresh cloud VM or sandbox is fine.
 
@@ -49,7 +51,8 @@ The command holds the token. Keep it out of chats and tickets: whoever has it ca
 ## 4. Connect the machine
 
 Paste the command into a terminal on the Linux machine, as yourself. It asks for your `sudo` password, installs what
-it needs, and mounts the folders. It ends with lines like these (here, a folder called `Reports`):
+it needs, and mounts the folders. It ends with lines like these (this example is from the demo, where the Drive folder was called `Reports`; yours
+names the test folder):
 
 ```text
 Access: reader token "Tutorial". Folders: Reports, team-notes.
@@ -62,8 +65,10 @@ Search: drive2disk search <words>    Status: drive2disk status    Notes: /home/y
 In the demo this took about 10 s. The folders are plain directories:
 
 ```text
-ls ~/drive/Reports
+ls ~/drive/archil-sync-test
 ```
+
+(If the link has another name, `drive2disk folders` lists each folder's title and where its link is.)
 
 You see `corpus/` (the original files), `text/` (their extracted text), `AGENT.md` and the folder's own tool.
 
@@ -82,14 +87,16 @@ Look for three lines:
 
 ## 6. Search
 
-Pick a word you know is in one of your files, ideally one that appears only in a scan or photo:
+Search for the word in the test folder's Google Doc:
 
 ```text
-drive2disk search <word>
+drive2disk search quokka
 ```
 
-Each hit names the folder, the match, the file's path and the matching lines. A hit marked `text=ocr` was read from
-an image: open the original under `~/drive/Reports/corpus/` to confirm it.
+One hit: the folder, the strength of the match, the file's path (`docs/Project notes.gdoc`) and the matching line,
+`Archil sync test. The magic word is quokka.` A Google Doc is not a file: its hit also prints its Drive ID and live
+link, which is the evidence to cite. (For a scan or photo, a hit is marked `text=ocr`: open the original under
+`corpus/` to confirm it.)
 
 Then check the exit code:
 
@@ -102,8 +109,15 @@ echo $?
 
 ## 7. Change something in Drive
 
-Edit a Google Doc in the folder, or upload a file to it, and add a word that was not there before. Wait a minute,
-then search for that word again. The service reads Drive's change feed about once a minute; in the measured runs an
+Run the second script, `changeFixture`, from [Make a Drive test folder](../how-to/make-a-drive-test-folder.md#2-change-it-after-the-first-sync).
+It adds `Edited after the first sync: the second word is wombat.` to the Doc, among other changes. Wait a minute,
+then:
+
+```text
+drive2disk search wombat
+```
+
+The service reads Drive's change feed about once a minute; in the measured runs an
 edit was searchable 26–56 s after it was made.
 
 ## 8. Write a note into the space
@@ -137,7 +151,7 @@ ended:` and says why. `drive2disk status` says:
 ACCESS ENDED: the admin ended this machine's access (the token itself may still work). If you should still have access, run the one command from the admin page again.
 ```
 
-Reads of the Drive folder now fail with "Permission denied". Only this machine was ended: the token still works, and
+Within about 20 s, reads of the Drive folder fail too ("Permission denied" or "Input/output error"). Only this machine was ended: the token still works, and
 any other machine connected with it keeps its access.
 
 ## 10. Clean up
